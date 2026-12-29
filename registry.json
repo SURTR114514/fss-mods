@@ -740,45 +740,45 @@
       ],
       "versions": [
         {
-          "version": "0.2.3-preview.1",
+          "version": "0.2.4-preview.1",
           "released": "2026-12-29",
-          "notes": "First public release. 294 of the 306 item icons are redrawn; 12 keep the picture from your own game.",
+          "notes": "Fixes a dialogue portrait that could display the item icon sheet in place of Arche.",
           "min_loader": "0.2.4",
           "requires": {},
           "files": [
             {
               "kind": "download",
               "dest": "mods/LUO_FinePixel.dll",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/17df267d3f6ed1b6cc7996846c4ae12ace15a046/mods/LUO_FinePixel.dll",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e8ed895f4dac35da349592e4b2a536001a2c5da7/mods/LUO_FinePixel.dll",
               "sha256": "54471d03fe4509ae1b3d03ab9889b37e04107bc52c2b79818eaa9bba29218ac1",
               "size": 12800
             },
             {
               "kind": "download",
               "dest": "mods/LUO_FinePixel/finepixel.atlas",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/17df267d3f6ed1b6cc7996846c4ae12ace15a046/mods/LUO_FinePixel/finepixel.atlas",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e8ed895f4dac35da349592e4b2a536001a2c5da7/mods/LUO_FinePixel/finepixel.atlas",
               "sha256": "fa511dc818e0a0244e365117cd96ea3da4143e2a5aa235368a3b211b527f4add",
               "size": 6307852
             },
             {
               "kind": "download",
               "dest": "mods/LUO_FinePixel/finepixel.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/17df267d3f6ed1b6cc7996846c4ae12ace15a046/mods/LUO_FinePixel/finepixel.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e8ed895f4dac35da349592e4b2a536001a2c5da7/mods/LUO_FinePixel/finepixel.bin",
               "sha256": "6a936e78f7e0260331595aeb91167f6bad2b7fa3b5952baf013b66d3f2a55f75",
               "size": 323598
             },
             {
               "kind": "download",
               "dest": "mods/LUO_FinePixel/init.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/17df267d3f6ed1b6cc7996846c4ae12ace15a046/mods/LUO_FinePixel/init.lua",
-              "sha256": "39dcb751ade58d236dc5a954450ef413c5d0634ba4dda42cc4f946c021117b20",
-              "size": 4964
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e8ed895f4dac35da349592e4b2a536001a2c5da7/mods/LUO_FinePixel/init.lua",
+              "sha256": "85ad7bce2c9254d935d14b1c3ace578a8ef8ae71adaed36b3bf996dfb46a3e7a",
+              "size": 5069
             },
             {
               "kind": "download",
               "dest": "mods/LUO_FinePixel/mod.toml",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/17df267d3f6ed1b6cc7996846c4ae12ace15a046/mods/LUO_FinePixel/mod.toml",
-              "sha256": "02a65a3b8e493fd5bf1f3bfc4bd01434aa7a2f4cc6a5ef24f1d4d8e66e8491f3",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e8ed895f4dac35da349592e4b2a536001a2c5da7/mods/LUO_FinePixel/mod.toml",
+              "sha256": "8fa8a9bf67e67cd0bda596b8ec3b8ea27dca7ed72c01940ba13b6c909fd1c4a0",
               "size": 3526
             }
           ]
