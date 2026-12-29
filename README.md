@@ -14,7 +14,7 @@ Unofficial fan mods for **Fortune Summoners Special Edition** on Steam (English 
 
 | Mod | What it does |
 |---|---|
-| Louise (`MagicStoneLouise`) | A fourth playable character: a rock mage with 15 skills |
+| Louise (`MagicStoneLouise`) | A fourth playable character: a rock mage with 15 skills. [Pictures and details](docs/louise.md) |
 | HD Text and Pictures (`MagicStoneHD`) | Sharp text, font choice, portraits, F2 medicine tag |
 | Item Icons (`LUO_FinePixel`) | Redrawn icons for 294 of the 306 bag items |
 | Boss Health Bars (`LUO_bossbar`) | A bar of its own for each of 12 main-story bosses |
@@ -39,7 +39,65 @@ The launcher does not install required mods for you: Monster Health Bars needs H
 - Do not combine with other mods that change item icons.
 - To report a problem, open an issue and attach `oss_modloader.log` from the game folder.
 
+### Pictures
+
+#### Louise
+
+<img src="docs/images/MagicStoneLouise/party.png" width="640" alt="Louise and the party">
+
+<img src="docs/images/MagicStoneLouise/uchoten.gif" width="640" alt="Uchoten">
+
+**[All 15 skills, how to recruit her, equipment and controls](docs/louise.md)**
+
+#### HD Text and Pictures
+
+| Without | With |
+|---|---|
+| <img src="docs/images/MagicStoneHD/dialogue-off.png" width="420" alt="Dialogue off"> | <img src="docs/images/MagicStoneHD/dialogue-on.png" width="420" alt="Dialogue on"> |
+
+| Without | With |
+|---|---|
+| <img src="docs/images/MagicStoneHD/menu-off.png" width="420" alt="Menu off"> | <img src="docs/images/MagicStoneHD/menu-on.png" width="420" alt="Menu on"> |
+
+<img src="docs/images/MagicStoneHD/medicine-tag.png" width="640" alt="F2 medicine tag">
+
+#### Item Icons
+
+| Without | With |
+|---|---|
+| <img src="docs/images/LUO_FinePixel/bag-off.png" width="420" alt="Bag off"> | <img src="docs/images/LUO_FinePixel/bag-on.png" width="420" alt="Bag on"> |
+
+#### Boss Health Bars
+
+<img src="docs/images/LUO_bossbar/boss-1.png" width="640" alt="Boss health bar">
+
+<img src="docs/images/LUO_bossbar/boss-2.png" width="640" alt="Boss health bar">
+
+<img src="docs/images/LUO_bossbar/boss-3.png" width="640" alt="Boss health bar">
+
+#### Monster Health Bars
+
+<img src="docs/images/MagicStoneMonsterHP/monster-hp.png" width="640" alt="Monster health bars">
+
+#### Smart Pet
+
+<img src="docs/images/LUO_Smartpet/smart-pet.gif" width="640" alt="Chiffon collects coins">
+
+#### Widescreen Fixes
+
+| Without | With |
+|---|---|
+| <img src="docs/images/MagicStoneWideFix/gate-off.png" width="420" alt="School gate off"> | <img src="docs/images/MagicStoneWideFix/gate-on.png" width="420" alt="School gate on"> |
+
+#### Debug Console
+
+<img src="docs/images/LUO_console/console.png" width="640" alt="Debug console">
+
+_Screenshots show the English version. The game's own pictures in them belong to Lizsoft and are not covered by the MIT license._
+
 ## 日本語
+
+[画像](#pictures) · [ルイーゼの紹介（スキル15種の動画つき）](docs/louise.ja.md)
 
 Steam 特別版（日本語 2.0002j、英語 2.0002e）と SotES Mod Loader 0.2.4 以降のための非公式ファンMODです。Windows 用のプレビュー版です。
 
@@ -51,6 +109,8 @@ Steam 特別版（日本語 2.0002j、英語 2.0002e）と SotES Mod Loader 0.2.
 モンスター体力バーには MagicStoneHD も必要です（自動では入りません）。**ルイーゼが仲間になったセーブを、このMODなしで読み込んだり保存したりしないでください。**
 
 ## 中文
+
+[图片](#pictures) · [鲁伊泽详细介绍（15 个技能动图）](docs/louise.zh-CN.md)
 
 适用于 Steam 特别版（日文 2.0002j、英文 2.0002e）和 SotES Mod Loader 0.2.4 或更新版本的非官方同人 MOD，目前是测试版。这里不含游戏的中文翻译。
 
