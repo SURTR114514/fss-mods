@@ -1,4 +1,4 @@
--- MagicStoneLouise 0.5.3-preview.1, Steam SE 2.0002j/e
+-- MagicStoneLouise 0.7.6-preview.1, Steam SE 2.0002j/e
 local s,m=mod.game.sprites,mod.mem
 if not (s and s.new_bank and s.reload and (m.read_u32(m.base()+m.read_u32(m.base()+0x3c)+8)==0x6b21e77b or m.read_u32(m.base()+m.read_u32(m.base()+0x3c)+8)==0x6b21e796)) then
     mod.log('unsupported executable or loader')
@@ -45,7 +45,7 @@ local function portraits()
     return ffi.string(out,#stock)
 end
 local icon=portraits()
-local sheet,sliding,wardCells,breath=assert(loadfile(mod.dir..'motion.lua'))()(s,ids)
+local sheet,sliding,wardCells,breath,koCells,moves=assert(loadfile(mod.dir..'motion.lua'))()(s,ids,assert(loadfile(mod.dir..'dance_art.lua'))())
 local bank=assert(s.new_bank{like=ids.hero,image=sheet,mirror=152})
 -- The melee class provides the movement and collision routines. A second
 -- sheet shows a planted foot while the engine is braking against reversed input.
@@ -62,6 +62,37 @@ local label=assert(loadfile(mod.dir..'name.lua'))()(normal,va)
 local LOUISE=100050220
 local held=false
 local frameNo,inputAt,inputActor=0,-10,0
+
+-- Formation asks the 50010 host for the sword look even when she
+-- has no sword. Select Louise's regular sheet for this icon alone.
+-- Keep the original idle clip, facing and grid position.
+assert(mod.hook.typed(mod.va.mm_599a60,'uint32_t __thiscall(uint32_t,uint32_t,uint32_t,uint32_t,int,uint32_t)',{
+    post=function(ctx)
+        local z=ctx.args
+        if z[1]~=0 and m.read_u32(z[1]+0x1d8)==LOUISE then
+            m.write_u16(z[2],bank)
+            m.write_u16(z[3],0)
+        end
+    end
+}))
+local learnedPanel
+-- With the pet and Louise the fifth name would be below the panel.
+-- Move this list up inside its frame. Leave the row spacing, cursor,
+-- icon positions and saved formation values to the game.
+assert(mod.hook.entry(mod.va.menu_run,function(ctx)
+    local grid=m.read_u32(ctx.esp+4)
+    if not grid or grid==0 or m.read_u32(grid+12)~=40 then return end
+    if m.read_u32(grid+16)==320 and learnedPanel then learnedPanel(grid) return end
+    local offset=ctx.ret-mod.va.mm_5994e0
+    if offset<0 or offset>=1322 then return end
+    if m.read_u32(grid+16)~=56 then return end
+    local header,rows=m.read_u32(grid+0x174),m.read_u32(grid+0x17c)
+    if header and header~=0 and rows and rows~=0 and m.read_u32(header+16)==5 then
+        for k=0,4 do
+            if m.read_u32(rows+k*16+4)==LOUISE then m.write_u32(grid+16,34) return end
+        end
+    end
+end))
 
 -- The original free-roam basic attack has two collision phases and steps
 -- forward then back. Louise plants her feet and connects when the book lands.
@@ -156,6 +187,14 @@ local function registerBattle(addr,sig,spec)
     return typed(addr,sig,spec)
 end
 hook=registerBattle
+-- No recording is required to play the character.
+local noop=function() end
+local okVoice,voice=pcall(function() return assert(loadfile(mod.dir..'voice.lua'))()(mod,LOUISE) end)
+if not okVoice then
+    mod.log('Louise voice disabled',voice)
+    voice=setmetatable({mode=function() return 3 end},{__index=function() return noop end})
+end
+mod.voice=voice
 local rock=assert(loadfile(mod.dir..'rock.lua'))()(mod)
 local skills=assert(loadfile(mod.dir..'skills.lua'))()(mod,LOUISE)
 local growth=assert(loadfile(mod.dir..'growth.lua'))()(mod,LOUISE)
@@ -184,7 +223,13 @@ local function player(a)
     local lead=u32(w.room+0x200c)
     return lead~=0 and u32(lead+0xa14)==a and u32(lead+0xa10)==LOUISE
 end
-bedrock.attach(player)
+local companion=assert(loadfile(mod.dir..'companion.lua'))()(mod,skills,LOUISE,refraction,bedrock,settings)
+bedrock.attach(player,companion.guarding)
+refraction.onCompanion(function(a,b)
+    if louiseBody(a,b) and not player(a) then companion.think(a,b) end
+end,function(ctx,a,b)
+    if louiseBody(a,b) and not player(a) then companion.before(ctx,a,b) end
+end)
 
 -- Let the retail player scanner handle held attack (14), cancel (15),
 -- movement history and combo eligibility on every poll, including the air.
@@ -215,7 +260,7 @@ assert(hook(mod.va.skill_cast,'int __thiscall(uint32_t,uint32_t,int,uint32_t,uin
         end
         if u16(b+72)==skills.current().id then
             ctx.blocked=true
-            ctx.ret=chant.advance(z,real,real and player(a))
+            ctx.ret=chant.advance(z,real,real and player(a),companion)
         elseif real then chant.other(a,b) end
     end
 }))
@@ -236,7 +281,7 @@ assert(hook(mod.va.arche_sword,'int __thiscall(uint32_t,uint32_t,int,uint32_t,in
             local face=u16(b+44)
             if face==1 or face==3 then m.write_u16(b+44,4-face) end
         end
-        if bedrock.sword(z,real,controlled) then
+        if bedrock.sword(z,real,controlled or (real and companion.striking(a,b))) then
             ctx.blocked,ctx.ret=true,0
             return
         end
@@ -254,12 +299,14 @@ assert(hook(mod.va.arche_sword,'int __thiscall(uint32_t,uint32_t,int,uint32_t,in
             -- Stella's unmodified swing sequence with Louise's stationary
             -- book reach. A single downstroke, including while airborne.
             local changed=slash(a,b,z[3],smashClips,0,0,0,z[5])
+            if real and changed~=0 and u16(b+88)==2 and u16(b+90)==0 then voice.attack('book') end
             if changed~=0 and u16(b+88)==3 and u16(b+90)==0 then
                 hit(a,1,b,1700,2500,2300,2900,0,z[3],u32(b+76),1000,1)
             end
         elseif action==10303 or action==10 then
             casterStep(a,b,z[3],z[4],z[7],z[5])
         elseif action==10101 then
+            if real and u16(b+88)==0 then voice.attack('book') end
             -- An AI-controlled party member can still perform its base attack.
             local party=u32(a+0x760)
             if party~=0 then
@@ -317,7 +364,25 @@ assert(hook(mod.va.entity_sprite_desc,'int __thiscall(uint32_t,uint32_t,uint32_t
         local guard=(guarding or swordTrack) and frame>=34 and frame<=37
         local left=m.read_u16(body+0x2c)==3
         local ward=bedrock.art
-        local custom=bedrock.frame(actor,body,left,action==0 and state==0 and frame<=3)
+        -- The first downed tick can still carry the interrupted action's
+        -- clip. Do not flash an attack or a guard while waiting for clip 36.
+        local tired
+        -- A hit during guard can leave six ticks of the old guard exit
+        -- between getting up and resting. Do not raise the book again.
+        local settling=action==0 and ((state==0 and frame<=3) or guard)
+        if action==112 or action==117 or settling then
+            local st=u32(actor+0x760)
+            if st~=0 and u16(st+0x44e)~=0 then
+                if action==112 then
+                    tired=u16(body+0x58)==0 and koCells[36] or koCells[frame] or koCells[36]
+                else
+                    -- While waiting for the panting loop use its lead-in.
+                    -- Walking, turning and jumping stay on the original track.
+                    tired=action==117 and frame>=60 and koCells[frame] or koCells[60]
+                end
+            end
+        end
+        local custom=not tired and bedrock.frame(actor,body,left,action==0 and state==0 and frame<=3)
         if custom then
             ward.mask,ward.frame=ward.sheet,custom
             m.write_u32(dst,m.read_u32(actor+(left and 0x50 or 0x54)))
@@ -327,9 +392,20 @@ assert(hook(mod.va.entity_sprite_desc,'int __thiscall(uint32_t,uint32_t,uint32_t
             return
         end
         ward.mask=nil
-        local active=bedrock.active(actor)
-        local reciting=chant.pose(actor,body)
-        if reciting then
+        local active=bedrock.active(actor) or bedrock.fallen(actor)
+        local reaction
+        if not tired then
+            if action==100 or action==101 or action==102 then
+                reaction=moves.dance(action,u16(body+88),u32(body+92),active)
+            end
+            reaction=reaction or moves.select(action,frame,active)
+        end
+        local reciting=not tired and chant.pose(actor,body)
+        if tired then
+            frame=tired
+        elseif reaction then
+            frame=reaction
+        elseif reciting then
             frame=reciting
         elseif action==10 and frame>=80 and frame<=84 then
             -- The shared caster clip opens and closes on 80. Keep its
@@ -375,7 +451,7 @@ assert(hook(mod.va.entity_sprite_desc,'int __thiscall(uint32_t,uint32_t,uint32_t
             end
             if frame>=152 then frame=0 end
         end
-        if active and not reciting then
+        if active and not reciting and not reaction then
             -- Keep both hands free even on the entry and exit of Z and
             -- during the brief native lead-in to a strike or spell.
             if action==10 then
@@ -432,6 +508,42 @@ local function statusCard()
     return assert(s.new_bank{like=ids.card,sheet=ffi.string(out,#frame)})
 end
 local card=statusCard()
+-- The paired words at +16 in the private portrait profile belong to the
+-- level-up screen. Never replace the shared hero bank or the status card.
+local function celebrationCard()
+    local like=ids.face+3
+    local source=s.bank(like)
+    if not source or source.res~=1544 or source.cell_w~=128 or source.cell_h~=128 then return end
+    local frame=data(1544)
+    local head=#frame-128*128*3
+    if head~=1122 then return end
+    local f=io.open(mod.dir..'levelup.bin','rb')
+    if not f then return end
+    local pixels=f:read('*a')
+    f:close()
+    if not pixels or #pixels~=122*122*3 then return end
+    local out=ffi.new('uint8_t[?]',#frame)
+    ffi.copy(out,frame,#frame)
+    -- Only the outer three pixels are the bevel. Row 124 still contains
+    -- the original red cape, so fill the entire 122-pixel aperture.
+    -- Preserve the bevel. Reflect the unobstructed top corner into all
+    -- four corners so the old character's raised arm cannot show through.
+    for y=0,121 do
+        local line=out+head+((y+3)*128+3)*3
+        ffi.copy(line,pixels:sub(y*366+1,y*366+366),366)
+        local corner=math.min(y,121-y)
+        for x=0,13-corner do
+            local p=head+((123-corner)*128+123-x)*3
+            local b,g,r=frame:byte(p+1,p+3)
+            local left,right=x*3,(121-x)*3
+            line[left],line[left+1],line[left+2]=b,g,r
+            line[right],line[right+1],line[right+2]=b,g,r
+        end
+    end
+    return s.new_bank{like=like,sheet=ffi.string(out,#frame)}
+end
+local celebration=celebrationCard()
+mod.log(celebration and 'Level portrait ready' or 'Level portrait using status card',celebration or card)
 -- This runtime pointer is resolved anew on load, just like stock portraits.
 local profile=ffi.new('uint16_t[12]')
 local profileAddr=tonumber(ffi.cast('uintptr_t',profile))
@@ -459,7 +571,7 @@ local function identify(slot)
     local art=d(st+0x50)
     if art~=0 and art~=profileAddr and d(art)==50010 then
         ffi.copy(profile,ffi.cast('void*',art),24)
-        profile[2],profile[6],profile[10]=faces,card,3
+        profile[2],profile[6],profile[8],profile[10]=faces,card,celebration or card,3
         m.write_u32(st+0x50,profileAddr)
     end
     if m.read_cstr(st,16)~=name then ffi.copy(ffi.cast('void*',st),name,#name+1) end
@@ -487,17 +599,24 @@ if status==0 then mod.log('Battle native ready',#slots)
 else mod.log('Battle Lua fallback',status) end
 local ready=0
 local home=assert(loadfile(mod.dir..'home.lua'))()(mod,LOUISE,va.zh,equip,growth)
+learnedPanel=function(grid)
+    local w=mod.game.roster.world()
+    if not w or w.room==0 or settings.all() then return end
+    local slot=home.member(w.room)
+    if slot and d(slot+8)==1 then skills.learnedPanel(grid,slot,name) end
+end
 -- Optional integration for LUO_console, without inspecting options internals.
-package.loaded.MagicStoneLouiseAPI={all=settings.all,set=settings.set}
-mod.log('0.5.3-preview.1 Louise party',LOUISE,bank)
+package.loaded.MagicStoneLouiseAPI={all=settings.all,set=settings.set,ward=settings.ward}
+mod.log('0.7.6-preview.1 Louise party',LOUISE,bank)
 mod.on_frame(function()
     frameNo=frameNo+1
     settings.frame()
+    skills.turnLearnedPage()
     local w=mod.game.roster.world()
-    if not w or w.room==0 then ready=0 home.away() skills.forget() rock.clear() chant.clear() skills.clear() bedrock.clear() glass.clear() barrier.clear() uchoten.clear() sandstorm.clear() sandstorm2.clear() quake.clear() peaks.clear() peaks2.clear() gems.clear() refraction.away() useNames(false) return end
+    if not w or w.room==0 then voice.clear() companion.clear() ready=0 home.away() skills.forget() rock.clear() chant.clear() skills.clear() bedrock.clear() glass.clear() barrier.clear() uchoten.clear() sandstorm.clear() sandstorm2.clear() quake.clear() peaks.clear() peaks2.clear() gems.clear() refraction.away() useNames(false) return end
     local room=w.room
     local leader=d(room+0x200c)
-    if leader==0 then ready=0 rock.clear() chant.clear() skills.clear() bedrock.clear() glass.clear() barrier.clear() uchoten.clear() sandstorm.clear() sandstorm2.clear() quake.clear() peaks.clear() peaks2.clear() gems.clear() refraction.away() useNames(false) return end
+    if leader==0 then voice.clear() ready=0 rock.clear() chant.clear() skills.clear() bedrock.clear() glass.clear() barrier.clear() uchoten.clear() sandstorm.clear() sandstorm2.clear() quake.clear() peaks.clear() peaks2.clear() gems.clear() refraction.away() useNames(false) return end
     local a=d(leader+0xa14)
     local rl=d(w.world+0x1044)
     local slot,arche
@@ -531,6 +650,7 @@ mod.on_frame(function()
         if actor~=0 and d(actor+0x1d8)==LOUISE then
             identify(slot)
             local body=d(actor+0x40)
+            companion.sync(actor,body,leader==slot,room,d(w.world+0x1048))
             skills.learn(growth.frame(slot),settings.all(),body~=0 and u(body+72)==skills.current().id)
             look(actor,leader==slot)
             refraction.here()
@@ -553,8 +673,8 @@ mod.on_frame(function()
                     mod.log('leader',d(to+0xa10))
                 end
             end
-        else rock.clear() chant.clear() skills.clear() bedrock.clear() glass.clear() barrier.clear() uchoten.clear() sandstorm.clear() sandstorm2.clear() quake.clear() peaks.clear() peaks2.clear() gems.clear() refraction.away() end
-    else rock.clear() chant.clear() skills.clear() bedrock.clear() glass.clear() barrier.clear() uchoten.clear() sandstorm.clear() sandstorm2.clear() quake.clear() peaks.clear() peaks2.clear() gems.clear() refraction.away() end
+        else voice.clear() rock.clear() chant.clear() skills.clear() bedrock.clear() glass.clear() barrier.clear() uchoten.clear() sandstorm.clear() sandstorm2.clear() quake.clear() peaks.clear() peaks2.clear() gems.clear() refraction.away() end
+    else voice.clear() rock.clear() chant.clear() skills.clear() bedrock.clear() glass.clear() barrier.clear() uchoten.clear() sandstorm.clear() sandstorm2.clear() quake.clear() peaks.clear() peaks2.clear() gems.clear() refraction.away() end
     barrier.frame()
     uchoten.frame()
     sandstorm.frame()

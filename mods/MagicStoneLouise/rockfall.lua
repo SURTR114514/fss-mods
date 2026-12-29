@@ -12,9 +12,9 @@ return function(mod)
     -- Damage = mult/1000 x (base + half her spirit), less a quarter of the foe's resistance.
     -- mode 0 staggers, 9 throws up and away from the middle.
     local LEVELS={
-        {zh=string.char(209,210,202,175,194,228),en='Rockfall',cost=3,rate=20,frame=129,hud=0,duration=87,
+        {zh=string.char(209,210,202,175,194,228),en='Rockfall',cost=3,rate=30,frame=129,hud=0,duration=87,
             rocks={{at=23,base=30,mult=1300,half=96,high=96,mode=9,shake=1.3}}},
-        {zh=string.char(209,210,202,175,194,228,162,242),en='Rockfall II',cost=6,rate=20,frame=139,hud=11,duration=119,
+        {zh=string.char(209,210,202,175,194,228,162,242),en='Rockfall II',cost=6,rate=30,frame=139,hud=11,duration=119,
             rocks={
                 {at=23,base=40,mult=1300,half=96,high=96,mode=0,shake=1,blow=0x5A0D0006},
                 {at=47,base=70,mult=1300,half=104,high=108,mode=9,shake=2.6,blow=0x5A0D0007},
@@ -62,13 +62,16 @@ return function(mod)
         end
         return best
     end
-    local function aim(e)
+    local function aim(e,companion)
         local b=e.b
         local dir=u(b+44)==3 and -1 or 1
         local x,y=i(b+4)+floor(i(b+12)/2),i(b+8)+i(b+16)
         -- During a jump the ground can be well below the old 112 px band.
         -- Keep the same forward reach, but look down to the visible floor.
         local air=d(b+36)==0
+        -- The player keeps the 280 px assist. The companion can use the
+        -- visible part of the lane, but only for the native combat target.
+        local target=companion and d(e.a+0x14298)
         local distance
         e.x,e.y=x+dir*14000,y
         local cam=game.camera.get()
@@ -76,7 +79,8 @@ return function(mod)
             local tx,ty=v.x+floor(v.w/2),v.y+v.h
             local ahead=(tx-x)*dir
             local score=ahead+floor(abs(ty-y)*.5)
-            if not v.party and d(v.ptr+0x1dc)==2 and ahead>=0 and ahead<=28000 and ty>=y-11200
+            if (not companion or v.ptr==target) and not v.party and d(v.ptr+0x1dc)==2 and ahead>=0
+                and (ahead<=28000 or (companion and cam and ahead<=cam.width)) and ty>=y-11200
                 and (ty<=y+11200 or (air and ty<=y+28000 and cam and ty<=cam.top+cam.height))
                 and (not cam or (tx>=cam.left and tx<cam.left+cam.width))
                 and (not distance or score<distance) and (game.actors.hp(v) or 0)>0 then

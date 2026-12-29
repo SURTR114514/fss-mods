@@ -64,12 +64,12 @@ return function(mod,sheet,skills,wardCells,breath)
             (u(b+72)==q.spell.id or (u(b+72)==8 and q.aborted) or
              (q.fading and u(b+72)==0 and q.spell.buff.active(a)))
     end
-    function C.clear() q=nil end
+    function C.clear() mod.voice.cancel(q) q=nil end
     function C.cancel()
-        if q and not q.committed then q.abort=true end
+        if q and not q.committed then q.abort=true mod.voice.cancel(q) end
     end
     function C.other(a,b)
-        if not owns(a,b) then q=nil return end
+        if not owns(a,b) then C.clear() return end
         if q.fading then
             q.age,q.exit,q.t=q.age+1,q.exit+1,q.t+1
             if q.t>=130 then q=nil end
@@ -77,16 +77,17 @@ return function(mod,sheet,skills,wardCells,breath)
         end
         if q.aborted then q.exit=q.exit+1 q.age=q.age+1 end
     end
-    function C.advance(z,real,leader)
+    function C.advance(z,real,leader,bot)
         local a,b,probe,ctl,cmd,dt=z[1],z[2],z[3],z[4],z[5],z[7]
         local record=d(b+76)
         local phase=u(b+88)
         if record==0 or d(record)~=skills.current().id then reset(a,b) return 0 end
         if real and phase==0 then
             local w,map=game.roster.world(),game.map.get()
-            if not leader or not w or not map then reset(a,b) return 0 end
+            local picked=not leader and bot and bot.take(a,b) or nil
+            if not (leader or picked) or not w or not map then reset(a,b) return 0 end
             -- A spell may need a particular footing. Refuse before the book opens.
-            local spell=skills.current()
+            local spell=picked or skills.current()
             if spell.ready then
                 local fits,why=spell.ready(a,b)
                 if not fits then
@@ -98,9 +99,9 @@ return function(mod,sheet,skills,wardCells,breath)
                 end
             end
             q={a=a,b=b,serial=d(b+96),area=map.area,room=w.room,grid=d(w.world+0x1048),
-               t=12,age=-1,spell=skills.current()}
+               t=12,age=-1,spell=spell,ai=picked~=nil}
         end
-        if real and (not owns(a,b) or (not q.committed and (not leader or q.abort))) then
+        if real and (not owns(a,b) or (not q.committed and (leader==q.ai or q.abort))) then
             reset(a,b) C.clear() return 0
         end
         -- Lost footing before the release cancels the chant and keeps the MP.
@@ -114,13 +115,23 @@ return function(mod,sheet,skills,wardCells,breath)
         if real and q.spell.pace then m.write_u32(record+0x2d8,q.spell.pace(q.age)) end
         -- A spell that grows while X stays held also sets its price here.
         if real and q.spell.hold then q.spell.hold(a,b,record) end
+        local saved
+        if real and q.ai and phase<4 then
+            -- Same native wind-up, payment, interruption and release as X.
+            saved=d(cmd+16)
+            local hold=u(b+102)<1000
+            m.write_u32(cmd+16,not bot.continue(a,b) and 15 or hold and 14 or 0)
+        end
         local changed=stage(a,b,probe,cmd,dt,record,anim,80,210,8)
+        if saved then m.write_u32(cmd+16,saved) end
         if not real then return changed end
         if u(b+72)==0 then C.clear() return changed end
         q.age=q.age+1
         local now,progress=u(b+88),u(b+102)
         local cue=q.spell.cue
+        if q.age==0 and u(b+72)==q.spell.id then mod.voice.start(q) end
         if u(b+72)==8 then
+            mod.voice.cancel(q)
             if cue and not q.aborted then cue('cancel') end
             q.aborted,q.exit=true,0
         elseif now<=1 then q.t=12+min(11,q.age)
@@ -142,6 +153,7 @@ return function(mod,sheet,skills,wardCells,breath)
         else
             if (phase==5 or (ward and phase==4)) and now==6 and not q.committed then
                 q.committed=true
+                if q.ai then bot.paid(q.spell) end
                 skills.launch(q)
                 if ward then
                     reset(a,b)
@@ -264,7 +276,7 @@ return function(mod,sheet,skills,wardCells,breath)
         if not owns(a,b) or q.room~=w.room or not map or map.area~=q.area or d(w.world+0x1048)~=q.grid then
             C.clear() return
         end
-        if not leader then C.cancel() return end
+        if leader==q.ai and not q.committed then C.cancel() return end
         if rl==0 or d(rl+20)~=0 or u(rl+44)~=0 or d(w.world+0x3760)~=0 then return end
         local cam=game.camera.get()
         local t=q.t

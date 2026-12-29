@@ -1,7 +1,7 @@
 [mod]
 id = "MagicStoneLouise"
 name = "Louise"
-version = "0.5.3-preview.1"
+version = "0.7.6-preview.1"
 description = "Adds Louise, a fourth playable character: an earth mage who also fights up close, with 15 skills, her own growth, equipment and spell books."
 authors = ["LuoTianYi"]
 target_games = ["sotes_en"]
@@ -13,19 +13,33 @@ min_version = "0.2.4"
 [locale.en]
 name = "Louise"
 description = "A fourth playable character: an earth mage who fights up close, 15 skills"
-details = "A new, fourth playable character: a mage of rock who can also fight up close. She has her own growth (up to level 23), spell books, equipment, effects and sounds.\n[Joining] Find her at her desk upstairs at door 2 on Third Street, Town of Tonkiness, and talk to her. Talk to her mother downstairs to leave her at home. She keeps her level, skills and equipment. In a save that never had her, she starts at level 1.\n[Skills and the level each is learned]\nLv 1  Rockfall: a boulder drops and launches foes\nLv 1  Bedrock Ward: for 60 seconds normal attacks become heavy rock strikes, and guarding raises a wall that strikes back\nLv 4  Glass Bridge: a glass bridge from the edge of a gap, lasting 30 seconds\nLv 7  Earthshatter: rock bursts out on both sides and throws up nearby foes\nLv 9  Rising Peaks: five stone pillars rise ahead, one after another\nLv 11  Sandstorm: a tornado wanders for 6 seconds and weathers foes, lowering their resistances and speed\nLv 13  Barrier: a rock wall that stops only foes\nLv 15  Seven Gems: hold longer for more gems, up to 7; each blocks one attack\nLv 20  Refraction: hides the whole party for 60 seconds; attackers show again, traps still work\nLv 23  Uchoten: a scarlet sky, 30 seconds of falling swords and one great sword to finish\nStronger versions: Bedrock Ward II Lv 12, Rockfall II 14, Barrier II 17, Rising Peaks II 19, Sandstorm II 21\n[Controls] L changes the leader. In battle, Z cycles skills, F5 changes spell books; hold X to charge, release to cast. Arrange up to three books in the F1 menu.\n[Equipment] She can use Stella's daggers and the armour and accessories Sana and Stella share. No recoloured outfits, hair ornaments or Stella's relic.\n[Settings] Options > Louise > All spells: use every skill whatever her level. Off by default.\n[Important] Do not load or save a game she has joined without this mod.\n[Credits] Character mechanics refer to OpenSummoners. Includes MinHook by Tsuda Kageyu; see MinHook-LICENSE.txt."
+details = "A mage of rock who also fights up close, with her own growth (up to level 23), books, equipment, effects and victory dances.\n[Joining] Talk to her upstairs at door 2 on Third Street, Town of Tonkiness; talk to her mother downstairs to leave her at home. She keeps her progress and starts at level 1.\n[As an ally] She moves, guards and casts on her own, from books A and B. Glass Bridge, Seven Gems, Refraction and Uchoten are cast only by you.\n[Skills and the level each is learned]\nLv 1  Rockfall: a boulder drops and launches foes\nLv 1  Bedrock Ward: 60 seconds of heavy rock strikes; guarding raises a wall that strikes back\nLv 4  Glass Bridge: bridges a gap for 30 seconds\nLv 7  Earthshatter: rock bursts out on both sides and throws up nearby foes\nLv 9  Rising Peaks: five stone pillars rise ahead, one after another\nLv 11  Sandstorm: a 6-second tornado that lowers resistances and speed\nLv 13  Barrier: a rock wall that stops only foes\nLv 15  Seven Gems: hold longer for more gems, up to 7; each blocks one attack\nLv 20  Refraction: hides the party for 60 seconds; attackers show again, traps still work\nLv 23  Uchoten: a scarlet sky, 30 seconds of falling swords and one great sword to finish\nStronger versions: Bedrock Ward II Lv 12, Rockfall II 14, Barrier II 17, Rising Peaks II 19, Sandstorm II 21\n[Controls] L changes the leader. In battle, Z cycles skills, F5 changes spell books; hold X to charge, release to cast. Arrange up to three books in the F1 menu.\n[Equipment] She can use Stella's daggers and the armour and accessories Sana and Stella share. No recoloured outfits, hair ornaments or Stella's relic.\n[Settings] Options > Louise. All spells: ignore her level. Ally Ward: Auto, Off or Only. Battle voice: needs your own recordings; none are included.\n[Important] Do not load or save a game she has joined without this mod.\n[Credits] Character mechanics refer to OpenSummoners. Includes MinHook by Tsuda Kageyu; see MinHook-LICENSE.txt."
 
 [locale.ja]
 name = "ルイーゼ"
 description = "操作できる4人目のキャラクター。接近戦もこなす岩の魔法使い、スキル15種"
-details = "岩を操り、接近戦もこなす4人目の操作キャラクター。専用の成長（最大Lv23）、魔法書、演出、効果音つき。\n【仲間にする】トンキニーズの町3丁目、2番ドアの家の2階で彼女に話しかけます。1階の母親に話すと家に残せます。レベル、スキル、装備は保持されます。初めて加わるときはレベル1です。\n【スキルと習得レベル】\nLv1　落岩：巨岩を落とし、敵を吹き飛ばす\nLv1　岩の加護：60秒間、岩の強打で攻撃し、ガードで反撃する\nLv4　瑠璃の橋：足場の先に橋を30秒間架ける\nLv7　地割れ：左右の地面を砕き、近くの敵を打ち上げる\nLv9　連峰：前方に5本の岩柱を突き上げる\nLv11　砂嵐：6秒間動き回る竜巻。敵を風化させ、抵抗力と速度を下げる\nLv13　石の壁：敵だけを止める岩壁を作る\nLv15　七色の宝石：長押しで最大7個。1個につき攻撃を1回防ぐ\nLv20　屈折：全員の姿を60秒間隠す。攻撃すると現れ、仕掛けは作動する\nLv23　有頂天変：紅い空から30秒間の剣の雨と巨大な剣を降らせる\n強化版：岩の加護Ⅱ Lv12、落岩Ⅱ Lv14、石の壁Ⅱ Lv17、連峰Ⅱ Lv19、砂嵐Ⅱ Lv21\n【操作】Lでリーダー交代。戦闘中はZでスキル、F5で魔法書を切替、X長押しで溜め、離して発動。魔法書はF1メニューで3冊まで。\n【装備】ステラの短剣と、サナとステラ共用の防具、アクセサリー。色替えの服、髪飾り、ステラ専用の遺品は不可。\n【設定】オプション → ルイーゼ設定 → 全魔法を習得：全スキルを使用（初期設定オフ）。\n【注意】彼女が加わったセーブを、このMODなしで読み書きしないでください。\n【謝辞】仕組みは OpenSummoners を参考にし、Tsuda Kageyu 氏の MinHook を含みます。"
+details = "接近戦もこなす岩の魔法使い。専用の成長（最大Lv23）、魔法書、演出、勝利の舞つき。\n【仲間にする】トンキニーズの町3丁目、2番ドアの家の2階で話しかけます。1階の母親に話すと家に残せます。成長と装備は保持。初回はLv1です。\n【仲間AI】A・B巻の魔法を自分で使います。瑠璃の橋、七色の宝石、屈折、有頂天変は手動専用。\n【スキルと習得レベル】\nLv1　落岩：巨岩を落とし、敵を吹き飛ばす\nLv1　岩の加護：60秒間、岩の強打とガード反撃\nLv4　瑠璃の橋：足場の先に橋を30秒間架ける\nLv7　地割れ：左右の地面を砕き、近くの敵を打ち上げる\nLv9　連峰：前方に5本の岩柱\nLv11　砂嵐：6秒間の竜巻。抵抗力と速度を下げる\nLv13　石の壁：敵だけを止める岩壁\nLv15　七色の宝石：長押しで最大7個。各1回攻撃を防ぐ\nLv20　屈折：全員の姿を60秒間隠す。攻撃すると現れる\nLv23　有頂天変：紅い空から30秒間の剣の雨と巨大な剣を降らせる\n強化版：岩の加護Ⅱ Lv12、落岩Ⅱ Lv14、石の壁Ⅱ Lv17、連峰Ⅱ Lv19、砂嵐Ⅱ Lv21\n【操作】Lでリーダー交代。戦闘中はZでスキル、F5で魔法書を切替、X長押しで溜め、離して発動。魔法書はF1メニューで3冊まで。\n【装備】ステラの短剣と、サナとステラ共用の防具、アクセサリー。色替えの服、髪飾り、ステラ専用の遺品は不可。\n【設定】オプション → ルイーゼ設定：全魔法を習得、仲間の岩の加護（自動・禁止・加護のみ）、戦闘ボイス（音声は付属しません）。\n【注意】彼女が加わったセーブを、このMODなしで読み書きしないでください。\n【謝辞】仕組みは OpenSummoners を参考にし、Tsuda Kageyu 氏の MinHook を含みます。"
 
 [locale.zh-CN]
 name = "鲁伊泽"
 description = "第四名可操作角色：能近战的岩石系法师，15 个技能"
-details = "新增的第四名可操作角色，擅长操控岩石、也能贴身作战的法师。她有自己的成长（最高 23 级）、魔法书、装备和特效音效。\n【入队】到东奇尼镇第三街 2 号门的二楼，在书桌旁和她对话即可加入；和一楼的母亲对话可以让她留在家里。随时可以进出队伍，等级、技能和装备都会保留。以前没带过她的存档从 1 级开始。\n【技能与学会等级】\n1 级　岩石落：召来巨岩砸落，击飞敌人\n1 级　磐岩加护：60 秒内普通攻击变成岩石重击，格挡时升起岩壁并反震\n4 级　琉璃桥：在断开的地面前搭出一座玻璃桥，维持 30 秒\n7 级　土崩瓦解：震裂两侧地面，挑飞附近的敌人\n9 级　叠峰：向前升起五座岩柱，依次挑飞敌人\n11 级　沙暴：游走 6 秒的沙龙卷，命中会叠加「风化」，降低敌人的抗性和移动速度\n13 级　障壁：升起只挡敌人的岩壁\n15 级　五光十色：按住越久宝石越多，最多 7 枚，每枚抵挡一次攻击\n20 级　折射：全队隐身 60 秒，出手的人会现形，机关仍然有效\n23 级　有顶天变：染红天空，降下 30 秒剑雨，最后落下巨剑\n强化版：磐岩加护Ⅱ 12 级、岩石落Ⅱ 14 级、障壁Ⅱ 17 级、叠峰Ⅱ 19 级、沙暴Ⅱ 21 级\n【操作】L 切换队长；战斗中按 Z 轮换技能，F5 换魔法书，长按 X 蓄力、松开施放。魔法书在 F1 菜单里编排，最多三本。\n【装备】可以穿史黛拉的短剑，以及萨娜、史黛拉通用的防具和饰品。换色服装、发饰和火怜遗物不能穿。\n【设置】选项 → 鲁伊泽设置 → 全技能解锁：不看等级，直接使用全部技能，默认关闭。\n【注意】她入过队的存档，不要在没装本 MOD 的游戏里读取或保存。\n【鸣谢】角色机制参考 OpenSummoners；内含 Tsuda Kageyu 的 MinHook，许可见 MinHook-LICENSE.txt。"
+details = "能贴身作战的岩石系法师，有自己的成长（最高 23 级）、魔法书、装备、特效和庆祝舞。\n【入队】到东奇尼镇第三街 2 号门的二楼和她对话即可加入；和一楼的母亲对话可以让她留在家里。等级、技能和装备都会保留，第一次加入从 1 级开始。\n【队友】她会自己走位、格挡，使用 A、B 书里的技能。琉璃桥、五光十色、折射、有顶天变只能由你施放。\n【技能与学会等级】\n1 级　岩石落：召来巨岩砸落，击飞敌人\n1 级　磐岩加护：60 秒内普攻变成岩石重击，格挡升起岩壁反震\n4 级　琉璃桥：在断开的地面前搭桥，维持 30 秒\n7 级　土崩瓦解：震裂两侧地面，挑飞附近的敌人\n9 级　叠峰：向前升起五座岩柱，挑飞敌人\n11 级　沙暴：游走 6 秒的沙龙卷，降低敌人的抗性和移速\n13 级　障壁：升起只挡敌人的岩壁\n15 级　五光十色：按住越久越多，最多 7 枚，各挡一次攻击\n20 级　折射：全队隐身 60 秒，出手的人会现形\n23 级　有顶天变：染红天空，降下 30 秒剑雨，最后落下巨剑\n强化版：磐岩加护Ⅱ 12 级、岩石落Ⅱ 14 级、障壁Ⅱ 17 级、叠峰Ⅱ 19 级、沙暴Ⅱ 21 级\n【操作】L 切换队长；战斗中按 Z 轮换技能，F5 换魔法书，长按 X 蓄力、松开施放。魔法书在 F1 菜单里编排，最多三本。\n【装备】可以穿史黛拉的短剑，以及萨娜、史黛拉通用的防具和饰品。换色服装、发饰和火怜遗物不能穿。\n【设置】选项 → 鲁伊泽设置。全技能解锁：不看等级；队友磐岩加护：开启、不开启、只开启；战斗语音：需自备录音，本 MOD 不附带。\n【注意】她入过队的存档，不要在没装本 MOD 的游戏里读取或保存。\n【鸣谢】角色机制参考 OpenSummoners；内含 Tsuda Kageyu 的 MinHook，许可见 MinHook-LICENSE.txt。"
 
 [config.unlock_all]
 type = "bool"
 default = false
 label = "全技能解锁"
+
+[config.ward_mode]
+type = "int"
+default = 1
+min = 1
+max = 3
+label = "队友磐岩加护（1 开启，2 不开启，3 只开启）"
+
+[config.voice_mode]
+type = "int"
+default = 1
+min = 1
+max = 3
+label = "战斗语音（1 全部，2 仅魔法，3 关闭）"

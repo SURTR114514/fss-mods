@@ -1,10 +1,10 @@
 -- Compose in memory from the player's school sprite. No game artwork on disk.
-return function(s,ids)
+return function(s,ids,dance)
     local base = assert(s.sheet(ids.npc))
     assert(base.w == 640 and base.h == 320 and base:get(36,17)==46, 'unexpected student sheet')
     -- After the original range, each group of 16 poses has 16 mirrored cells.
     -- Rows 62..77 hold the Ward poses and their mirrors.
-    local sheet = s.image(640, 78*80, base.pal)
+    local sheet = s.image(640, 202*80, base.pal)
     local floor,abs = math.floor,math.abs
     local function round(n) return floor(n+.5) end
     -- Six unique poses. Both party clips advance 16,16,17,18,19,19,20,21.
@@ -1447,5 +1447,489 @@ return function(s,ids)
         breath[from]=free
         free=free+1
     end end
-    return sheet,sliding,wardCells,breath
+    -- Exhaustion is a separate track. The shared clip uses 36/37 for both
+    -- guard and knockback, and 31..33 for both crouching and getting up.
+    -- Keep the original cells (and the no-book Ward cells) unchanged.
+    local koCells,moves={},{}
+    do
+        local function face(dot,x,y,tilt,back)
+            -- Inverse sample the short bob around its centre, including the
+            -- two pins. Closed eyelids, pink cheeks and a little open mouth.
+            local c,sn=math.cos(tilt),math.sin(tilt)
+            for dy=-17,17 do for dx=-17,17 do
+                local u=41+round(dx*c+dy*sn)
+                local v=29+round(dy*c-dx*sn)
+                if u>=29 and u<=53 and v>=18 and v<=39 then
+                    local k=base:get(240+u,v)
+                    if back and k~=0 and (k<44 or k>47 and k<64) then
+                        local fringe=v-abs(u-40)*.32
+                        k=fringe>35 and 47 or fringe>32 and 46 or 45
+                        if (u+v)%5==2 and v>=31 then k=46 end
+                    elseif not back and (v==36 or v==37) and u>=42 and u<=44 then
+                        k=v==36 and 36 or 39
+                    end
+                    if k~=0 and (not back or dy<11) then dot(x+dx,y+dy,k) end
+                end
+            end end
+        end
+        local function arm(dot,x,y,ex,ey,hx,hy,far)
+            local sh=far and 1 or 0
+            taperedLimb(dot,ex,ey,hx,hy,1.9,1.35,32+sh,33+sh,35)
+            taperedLimb(dot,x,y,ex,ey,3.2,2.2,60+sh,61+sh,63)
+            stamp(dot,far and farGripBook or gripBook,hx-2,hy-1)
+        end
+        local function tired(dot,f,bare)
+            -- Bend at the waist over two planted shoes. The fingers brace
+            -- the near knee, the other arm lets the closed book hang.
+            local beat=f-60
+            local lean=({8,12,14,15})[beat+1]
+            local sink=({4,8,10,12})[beat+1]
+            local angle=({.19,.35,.45,.52})[beat+1]
+            local shoulder=round(lean*.72)
+            local bx,by=51+shoulder,58+round(sink*.47)
+            local pitch=.09+beat*.045
+            arm(dot,43+shoulder,43+sink,48+shoulder,49+sink,bx,by,true)
+            if not bare then swingBook(dot,bx,by+10,pitch) end
+            stamp(dot,farGripBook,bx+1,by)
+            for y=64,79 do for x=33,50 do
+                local k=base:get(x,y)
+                if k~=0 then
+                    local j=x<=40 and -3 or 2
+                    local bend=round(math.max(0,1-abs(66-y)/7)*3)
+                    dot(x+j+bend,y,k)
+                end
+            end end
+            tunic(function(x,y,k)
+                local h=y-39
+                local fold=round(sink*math.max(0,1-h/27))
+                local shift=round(lean*math.max(0,1-h/14))-2
+                local slant=round((x-41)*math.max(0,1-h/19)*lean/36)
+                if h<17 then
+                    dot(x+shift-1,y+fold+slant,k)
+                    dot(x+shift,y+fold+slant+1,k)
+                end
+                dot(x+shift,y+fold+slant,k)
+            end,0,0,2,64)
+            arm(dot,34+shoulder,43+sink,34+round(shoulder*.55),53+round(sink*.44),39,64,false)
+            stamp(dot,{'  bbbb',' baaaaab','baaaaabb','baaabbbc','baabbbcc',' bbbbcc','  bccc'},30+shoulder,40+sink)
+            stamp(dot,{'utt','tsst','tsttu',' uttv'},37,63)
+            face(dot,40+lean,29+sink,angle)
+        end
+        local function rise(dot,f,bare)
+            if f==31 then
+                stop(dot,{11,6,-3,2,46,59,3,2},f,true)
+                if not bare then swingBook(dot,51,69,.28) end
+                arm(dot,50,55,53,60,54,61,true)
+                arm(dot,39,54,39,61,41,68,false)
+            else
+                local low=f==33
+                stop(dot,{16,low and 8 or 6,-4,2,46,61,3,low and 3 or 2},f,true)
+                if not bare then swingBook(dot,53,low and 72 or 73,low and .53 or .27) end
+                arm(dot,50,59,54,64,low and 59 or 56,67,true)
+                arm(dot,40,59,37,68,low and 32 or 39,low and 77 or 71,false)
+            end
+        end
+        -- Use the caster's knees, cuffs and shoe contacts from the very same
+        -- fall clip. Skip her cap, hair, face and staff. Repaint each section
+        -- under Louise's green vest, pleats and white trim.
+        local lining={[48]=69,[49]=70,[50]=71,[51]=50,[52]=50,[53]=50,
+                      [21]=50,[22]=50,[23]=50,[20]=49,[29]=34,[30]=35}
+        local function fall(dot,f,bare)
+            local source=(f==38 or f==39) and f-2 or f
+            local sx,sy=source%8*80,floor(source/8)*80
+            local function body(front)
+                for y=40,79 do for x=4,75 do
+                    local k=sana:get(sx+x,sy+y)
+                    local col=dye[k] or lining[k]
+                    if col and not (k>=64 and k<=71) then
+                        local skin=k>=32 and k<=35
+                        local vest,arm
+                        if f<=39 then
+                            if y<42 or skin and y<48 and x<46 then col=nil end
+                            vest=y<54 and x<43
+                            arm=y<51 and (x<35 or x>=43)
+                        elseif f<=41 then
+                            if y<62 and x<34 then col=nil end
+                            vest=x<32 and y<75
+                            arm=x<26 and y>=64
+                        elseif f==42 then
+                            if y<69 and x<31 then col=nil end
+                            vest=x<32
+                            arm=x<29 and y>=73
+                        elseif f==43 then
+                            if x<30 and y<65 then col=nil end
+                            vest=x<41
+                            arm=(x<31 and y>=65) or (x>=32 and x<38 and y>=67)
+                        elseif f==44 then
+                            if x<28 and y<73 or x<21 and y<74 then col=nil end
+                            vest=x<38
+                            arm=x<36 and y>=65
+                        end
+                        if col and arm and k>=80 and k<=83 then col=60+k-80
+                        elseif col and vest and k>=84 and k<=91 then col=52+math.min(2,k%4)
+                        elseif col and vest and k>=80 and k<=83 then col=52+math.min(2,k-80) end
+                        if col and (not front or arm) then dot(x,y,col) end
+                    end
+                end end
+            end
+            body(false)
+            if f<=39 then
+                local t=f==36 and 0 or f==37 and 1 or 2
+                local shift=({-1,-4,-7})[t+1]
+                local rise=({0,2,0})[t+1]
+                tunic(function(x,y,k)
+                    if y<54 then dot(x+shift-2+round((y-50)*.25),y+rise+2,k) end
+                end,0,0,0,53)
+                local gx,gy=44+shift,51+rise
+                if not bare then swingBook(dot,gx,gy,-.53+t*.19) end
+                arm(dot,32+shift,44+rise,32+shift,51+rise,gx,gy,false)
+                face(dot,39+shift*2,32+rise,-.23-.14*t)
+            elseif f<=41 then
+                local q=f-40
+                if not bare then swingBook(dot,44+q,54-q,.28+q*.36) end
+                arm(dot,32,65,39,61,44+q,54-q,true)
+                face(dot,23-q,53-q,-.36-q*.18)
+                body(true)
+            elseif f==42 then
+                if not bare then swingBook(dot,13,74,-.75) end
+                face(dot,25,67,-1.8,true)
+                body(true)
+            elseif f==43 then
+                if not bare then swingBook(dot,13,76,-1.50) end
+                face(dot,21,61,-2.28,true)
+                body(true)
+            else
+                -- The cheek and arm rest at the bottom edge of the tile.
+                if not bare then stamp(dot,{' eeeeeeeeeeeeeeeee','erhhhhghhhhhhhhhhe','egppppppppppppppge',
+                    'ehwwwwwwwwwwwwwwhe','errrrrrrrrrrrrrrre'},5,75) end
+                face(dot,22,67,-1.31)
+                arm(dot,34,68,30,76,18,77,false)
+            end
+        end
+        -- Panting, getting up and lying down are set pixel by pixel in
+        -- dance_art.lua. The other falls keep the caster's leg contacts.
+        local function handset(name,dot)
+            local c=dance.cells[name]
+            if not c then return false end
+            for j,row in ipairs(c[3]) do for i=1,#row do
+                local k=dance.key[row:sub(i,i)]
+                if k then dot(c[1]+i-1,c[2]+j-1,k) end
+            end end
+            return true
+        end
+        local function knockdown(f)
+            local j=f-36
+            if f>=60 then j=9+f-60
+            elseif f<36 then j=13+f-31 end
+            local cell=624+j
+            koCells[f]=cell
+            local x0,y0=cell%8*80,floor(cell/8)*80
+            local function dot(x,y,k)
+                assert(x>=0 and x<80 and y>=0 and y<80,'exhaustion frame '..f)
+                sheet:set(x0+x,y0+y,k)
+                sheet:set(x0+79-x,y0+160+y,k)
+            end
+            if handset('ko'..f..'0',dot) then return end
+            if f>=60 then tired(dot,f)
+            elseif f<36 then rise(dot,f)
+            else fall(dot,f) end
+        end
+        for f=36,44 do knockdown(f) end
+        for f=60,63 do knockdown(f) end
+        for f=31,33 do knockdown(f) end
+        -- The same native numbers are used by unrelated tracks (guard,
+        -- knockback, interrupted spells, crate push). Never overwrite them.
+        -- Each new pose has a matching left-facing tile on the next two rows.
+        local nextTile=0
+        local function paint(draw,f,bare)
+            local id=656+32*floor(nextTile/16)+nextTile%16
+            nextTile=nextTile+1
+            local x0,y0=id%8*80,floor(id/8)*80
+            assert(y0+240<=sheet.h,'pose sheet full')
+            draw(function(x,y,k)
+                assert(x>=0 and x<80 and y>=0 and y<80,'outside pose '..f..' '..x..','..y)
+                sheet:set(x0+x,y0+y,k)
+                sheet:set(x0+79-x,y0+160+y,k)
+            end,f,bare)
+            return id
+        end
+        local function pair(f,draw)
+            local id=paint(draw,f,false)
+            moves[f],wardCells[id]=id,paint(draw,f,true)
+        end
+        for _,f in ipairs({36,37,38,39,40,41,42,43,44,60,61,62,63,31,32,33}) do
+            wardCells[koCells[f]]=paint(function(dot,f,bare)
+                if handset('ko'..f..'1',dot) then return end
+                local draw=f>=60 and tired or f<36 and rise or fall
+                draw(dot,f,bare)
+            end,f,true)
+        end
+
+        -- Preserve the original flying leg contacts. The upper body folds
+        -- over the book on one hit and is thrown backwards on the other.
+        local function hit(dot,f,bare)
+            local forward=f==36 or f==37
+            local late=f==37 or f==39
+            local held=f==23
+            local x0,y0=f%8*80,floor(f/8)*80
+            for y=53,79 do for x=18,63 do
+                local k=sana:get(x0+x,y0+y)
+                local color=dye[k]
+                if color and (k>=80 or y>=55) then dot(x,y,color) end
+            end end
+            local tilt=forward and (late and 5 or 2) or (f==38 and -7 or -14)
+            local drop=forward and (late and 6 or 3) or (held and -2 or 1)
+            local dx=forward and -3 or -1
+            local sx=dx+round(tilt*.78)
+            local bx,by=42+sx,50+drop
+            if forward then
+                arm(dot,45+sx,43+drop,51+sx,51+drop,50+sx,47+drop,true)
+            else
+                arm(dot,44+sx,43+drop,50+sx,46+drop,held and 54 or 57+sx,held and 43 or 42+drop,true)
+            end
+            tunic(function(x,y,k)
+                if y<=55 then dot(x+dx,y+drop-round(drop*math.max(0,y-49)/6),k) end
+            end,0,tilt,2,55)
+            if forward then
+                if not bare then swingBook(dot,bx,by,-.4) end
+                arm(dot,35+sx,43+drop,33+sx,50+drop,bare and 43+sx or bx,by,false)
+                face(dot,41+dx+tilt,31+drop,late and .39 or .16)
+            else
+                if not bare then swingBook(dot,bx,by,held and .57 or .34) end
+                arm(dot,35+sx,43+drop,36+sx,50+drop,bare and 46+sx or bx,by,false)
+                face(dot,40+dx+tilt,29+drop,held and -.85 or late and -.67 or -.31)
+            end
+        end
+        for _,f in ipairs({23,36,37,38,39}) do pair(f,hit) end
+
+        -- Sleep sits all the way down. The soles, knees and pleats stay
+        -- on the floor while the chin nods towards the closed book.
+        local function sleep(dot,f,bare)
+            if f==56 then
+                stop(dot,{8,4,-3,2,44,56,3,1},f,true)
+                if not bare then swingBook(dot,46,57,.18) end
+                arm(dot,48,52,53,58,51,61,true)
+                arm(dot,38,51,37,59,46,59,false)
+                return
+            end
+            local nod=f-57
+            for y=65,79 do for x=18,53 do
+                local k=sana:get((f%8)*80+x,560+y)
+                local col=dye[k] or lining[k]
+                if col and (y>=69 or k>=80) then dot(x,y,col) end
+            end end
+            local dx=2+nod
+            tunic(function(x,y,k)
+                if y<=53 then dot(x,y+16+round((54-y)*nod/12),k) end
+            end,0,dx,0,53)
+            arm(dot,48,60+nod,51,67,47,70,true)
+            if not bare then swingBook(dot,43,68,.76) end
+            arm(dot,36+nod,60+nod,34,67,44,68,false)
+            face(dot,41+dx,46+nod*2,.08+.17*nod)
+        end
+        for f=56,59 do pair(f,sleep) end
+
+        -- Paralysis draws in the elbows. The ice effect and its tint are
+        -- still supplied by the engine. The two stagger clips rock off axis.
+        local function stiff(dot,f,bare)
+            local j=f-50
+            local ice=f==54
+            local lean=({-6,-2,5,0,-3})[j+1]
+            local drop=({3,1,4,0,2})[j+1]
+            local s=round(lean*.7)
+            uniform(dot,drop,lean,2)
+            local x,y=43+s,49+drop
+            arm(dot,46+s,43+drop,52+s,51+drop,ice and 55 or 51+s,ice and 39 or 43+drop,true)
+            if not bare then swingBook(dot,x,y,ice and -.32 or .1) end
+            arm(dot,35+s,43+drop,30+s,49+drop,bare and 39+s or x,bare and 42+drop or y,false)
+            if ice then head(dot,lean,drop,1,0)
+            else face(dot,41+lean,29+drop,lean*.07-.09) end
+        end
+        for f=50,54 do pair(f,stiff) end
+
+        -- First long idle. Open the book, follow a line with a finger,
+        -- turn a leaf, glance up, close. Ward rolls the two wrists instead.
+        local function read(dot,f,bare)
+            local j=f-119
+            local dy=({0,1,1,2,2,1,0,0})[j]
+            local lean=({0,1,2,3,3,2,1,0})[j]
+            local eye=({0,1,2,2,3,2,1,0})[j]
+            uniform(dot,dy,lean,0)
+            if not bare and j==1 then
+                hold(dot,44,49,false,38)
+            elseif bare then
+                local q=({0,2,4,6,8,6,3,1})[j]
+                arm(dot,46,43+dy,49+q,50+dy,51+q,43-q,true)
+                arm(dot,35,43+dy,35+q,52+dy,45+q,49-q,false)
+            else
+                local span=({4,6,8,10,10,9,7,5})[j]
+                local bx,by=47+round(span*.46),54+dy
+                arm(dot,46,44+dy,49,51+dy,bx+2,by,true)
+                pages(dot,bx,by,span,0,({nil,nil,.32,1.19,2.13,2.91})[j])
+                arm(dot,35,44+dy,36+lean,52+dy,bx-4+round(lean*1.4),by-3,false)
+            end
+            head(dot,lean,dy,eye,lean*.4)
+        end
+        for f=120,127 do pair(f,read) end
+        -- Move the knee, ankle and boot separately. Never stretch the toe
+        -- or the sole to make the airborne leg longer.
+        local function stepLeg(dot,x,dx,dy,bend,far)
+            local sh=far and 1 or 0
+            local knee=x+round(dx*.56)+bend
+            local level=67+round(dy*.45)
+            taperedLimb(dot,x,61,knee,level,2.6,2.25,32+sh,33+sh,35)
+            taperedLimb(dot,knee,level,x+dx,74+dy,2.25,1.9,72+sh,73+sh,75)
+            for v=73,79 do for u=far and 42 or 33,far and 50 or 41 do
+                local col=base:get(u,v)
+                if col~=0 then dot(u+dx,v+dy,col) end
+            end end
+        end
+        -- Second idle. Shift weight to one shoe, extend the other foot,
+        -- stretch one arm above the head and keep the book tucked in.
+        local function stretch(dot,f,bare)
+            local j=f-128
+            local drop=round(j*.48)
+            stepLeg(dot,44,j*3,-round(j*1.35),1,true)
+            stepLeg(dot,38,-1,0,0,false)
+            tunic(dot,drop,-j,1,64)
+            local q=({{50,51,51,48},{53,47,58,41},{52,39,59,31},{52,35,56,24},{51,34,53,19}})[j+1]
+            arm(dot,46-j,43+drop,q[1],q[2],q[3],q[4],true)
+            head(dot,-j,drop,j>=3 and 3 or 0,-j*.37)
+            if not bare then swingBook(dot,42-j,51+drop,.14) end
+            arm(dot,35-j,43+drop,34-j,51+drop,bare and 43-j or 42-j,51+drop,false)
+        end
+        for f=128,132 do pair(f,stretch) end
+        -- Event clips 136..142 spring up and land, 144..149 wave.
+        local function cheer(dot,f,bare)
+            local jump=f<=142
+            local j=f-(jump and 135 or 143)
+            local y=jump and ({0,2,5,-3,-9,-6,2})[j] or ({1,3,1,0,0,1})[j]
+            local lean=jump and ({0,2,4,0,-2,-3,3})[j] or ({0,3,1,-1,-2,-1})[j]
+            local lift=jump and ({0,2,1,6,10,9,4})[j] or ({1,2,5,7,10,8})[j]
+            local hx=jump and 52+round(lift*.68) or ({48,50,54,60,54,62})[j]
+            local hy=51-3*lift+y
+            local s=round(lean*.7)
+            local airborne=y<0
+            if airborne then
+                local function air(x,v,k) dot(x,v+y,k) end
+                stepLeg(air,44,round(-y*.45),0,1,true)
+                stepLeg(air,38,round(y*.78),-4,1,false)
+                tunic(dot,y,lean,3,64)
+            else uniform(dot,y,lean,round(y*.65)) end
+            arm(dot,46+s,43+y,52+s+round(lift*.37),49+y-2*lift,hx,hy,true)
+            head(dot,lean,y,(j==2 or j==5) and 3 or 0,lean*.28)
+            if lift>=6 then stamp(dot,castingHand[0],hx-2,hy-3) end
+            if not bare then
+                swingBook(dot,42+s,52+y,.16-lean*.045)
+                arm(dot,35+s,43+y,32+s,51+y,42+s,52+y,false)
+            else
+                arm(dot,35+s,43+y,29+s-round(lift*.4),51+y-lift,36+s-lift,47+y-2*lift,false)
+            end
+        end
+        for f=136,149 do if f~=143 then pair(f,cheer) end end
+
+        -- The crate clip shares numbers with the book strike. Keep palm
+        -- contact at a fixed x during the alternating steps, then let go.
+        local function push(dot,f,bare)
+            local j=f-103
+            local lean=({3,6,7,6,7,6,2})[j]
+            local sink=({3,5,6,4,5,6,2})[j]
+            local stretch=({3,5,7,2,4,6,1})[j]
+            local x=f==110 and 57 or 63
+            stop(dot,{sink,lean,-stretch,3,46,55,f==110 and 0 or 1,0},f,true)
+            local sx=round(lean*.75)
+            if not bare then swingBook(dot,41+sx,52+sink,.05) end
+            arm(dot,36+sx,43+sink,38+sx,52+sink,bare and x-1 or 41+sx,bare and 52 or 52+sink,false)
+            arm(dot,46+sx,43+sink,54+sx,46+sink,x,46,true)
+            stamp(dot,{' tu',' ts',' ts','uts',' vu'},x-1,42)
+        end
+        for f=104,110 do pair(f,push) end
+        -- Celebration tiles, held like the native clips instead of tweened.
+        -- hug and nod are her own standing cells. All drawing happens at
+        -- sheet construction, never in the frame loop.
+        nextTile=112
+        local dances,poses={},{}
+        local function dancer(name)
+            if poses[name] then return poses[name] end
+            local flip=name:sub(1,1)=='~'
+            local n=flip and name:sub(2) or name
+            local function draw(out,_,bare)
+                local function dot(x,y,k) out(flip and 79-x or x,y,k) end
+                local idle=n=='hug' and 0 or n=='nod' and 3
+                if not idle then
+                    assert(handset(n..(bare and 1 or 0),dot),n)
+                    return
+                end
+                local from=bare and base or sheet
+                for y=0,79 do for x=0,79 do
+                    local k=from:get(idle*80+x,y)
+                    if k~=0 then dot(x,y,k) end
+                end end
+            end
+            local id=paint(draw,0,false)
+            wardCells[id]=paint(draw,0,true)
+            poses[name]=id
+            return id
+        end
+        for _,event in ipairs({101,102,100}) do
+            local track={}
+            for name,count in dance.tracks[event]:gmatch('(%S+)%*(%d+)') do
+                local id=dancer(name)
+                for _=1,tonumber(count) do track[#track+1]=id end
+            end
+            assert(#track==(event==100 and 184 or 88),'dance length')
+            dances[event]=track
+        end
+        function moves.dance(action,phase,age,active)
+            local track=dances[action]
+            if not track or (phase~=1 and phase~=2) or age<1 then return end
+            local pivot=#track-40
+            local index=1+floor((age-1)/4)
+            local frame=track[phase==1 and math.min(pivot,index) or math.min(#track,math.max(pivot+1,index))]
+            return active and wardCells[frame] or frame
+        end
+
+        -- Native confusion draws the weapon with a hit on beats 4 and 5.
+        -- Keep its hit timing but use the existing book and hand gestures.
+        local drawBook={104,105,106,310,107,311,108,109}
+        local drawWard={432,433,435,438,440,441,443,445}
+        local function resolve(action,k)
+            if action==98 then return moves[k==39 and 39 or 38] end
+            if action==99 then return moves[k==37 and 37 or 36] end
+            if action==11 then return moves[k>=120 and k<=127 and k or 120] end
+            if action==12 then return moves[k>=128 and k<=132 and k or 128] end
+            if action==100 or action==101 or action==102 then
+                return moves[k>=136 and k<=149 and k or 136] or moves[142]
+            end
+            if action==103 or action==104 then
+                return moves[50+math.max(0,math.min(2,k-(action==103 and 4 or 12)))]
+            end
+            if action==118 then return moves[k>=56 and k<=59 and k or 56] end
+            if action==119 then return moves[53] end
+            if action==120 then return moves[54] end
+            if action==115 and k>=104 and k<=110 then return moves[k] end
+            if action==114 and k==56 then return moves[56] end
+            if k==23 and action>=98 and action<=129 then return moves[23] end
+            if action>=108 and action<=116 and action~=115 then
+                if koCells[k] then return koCells[k] end
+                if action~=114 then return koCells[36] end
+            end
+            if (action==117 or action==127) and k>=60 and k<=63 then return koCells[k] end
+            if (action==121 or action==122 or action==123) and k==39 then return moves[39] end
+        end
+        function moves.select(action,k,active)
+            if action==3 and k>=96 and k<=103 then
+                if active then return wardCells[drawWard[k-95]] end
+                return drawBook[k-95]
+            elseif action==4 and k>=96 and k<=103 then
+                return active and wardCells[moves[k+24]] or moves[k+24]
+            end
+            local id=resolve(action,k)
+            if not id then return end
+            if active then return wardCells[id] end
+            return id
+        end
+
+    end
+    return sheet,sliding,wardCells,breath,koCells,moves
 end

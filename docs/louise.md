@@ -4,7 +4,7 @@ English · [日本語](louise.ja.md) · [中文](louise.zh-CN.md) · [Back to al
 
 <img src="images/MagicStoneLouise/party.png" width="854" alt="Louise">
 
-A new, fourth playable character: a mage of rock who can also fight up close. She has her own growth (up to level 23), spell books, equipment, effects and sounds.
+A new, fourth playable character: a mage of rock who can also fight up close. She has her own growth (up to level 23), spell books, equipment, effects, sounds and victory dances.
 
 > **Do not load or save a game she has joined without this mod.** Back up your `user` folder first.
 
@@ -17,6 +17,12 @@ Find her at her desk upstairs at door 2 on Third Street, Town of Tonkiness, and 
 <img src="images/MagicStoneLouise/join.png" width="854" alt="Joining">
 
 <img src="images/MagicStoneLouise/mother.png" width="854" alt="Joining">
+
+## As an ally
+
+When someone else leads, she moves, guards, chases foes and casts on her own, in midair too. She uses the skills she has learned that are in spell book A or B, and follows the party's MP orders. Skills that are only in book C are left to you, and so are Glass Bridge, Seven Gems, Refraction and Uchoten.
+
+She dances when a battle ends with "Victory!" and when the party receives a courage token.
 
 ## Skills
 
@@ -186,7 +192,15 @@ She can use Stella's daggers and the armour and accessories Sana and Stella shar
 
 ## Settings
 
-Options > Louise > All spells: use every skill whatever her level. Off by default.
+Options > Louise:
+
+| Setting | Choices | What it does |
+|---|---|---|
+| All spells | On / **Off** | Use every skill whatever her level |
+| Ally Ward | **Auto** / Off / Only | As an ally: use Bedrock Ward when it suits the fight, never, or as her only spell |
+| Battle voice | **All** / Spells / Off | Plays voice files that you supply. **No recordings are included**, so she is silent without them |
+
+For Battle voice, put WAV files (48 kHz, 16-bit, mono, under 3 seconds) in a `LouiseVoice` folder next to the game program, then restart. Names: `rockfall-start.wav` when she starts to charge a spell, `rockfall-call.wav` when she casts it. A partial set is fine.
 
 <img src="images/MagicStoneLouise/options.png" width="854" alt="Settings">
 

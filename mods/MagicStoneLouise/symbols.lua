@@ -15,7 +15,7 @@ return function(mod)
         'clip_jitter','clip_seq_step','ent_move_h','entity_sprite_desc','g_rand_seed',
         'g_world','g_zdd','gfx_pool_flush','gfx_scene_snapshot','hud_bar_row_geom',
         'item_fits','member_create','member_skill_at','menu_item_fits','mh_409150',
-        'mm_5956c0','mm_596620','opt_settings','opt_title_str','orbit_step',
+        'mm_5956c0','mm_596620','mm_599a60','mm_5994e0','menu_run','opt_settings','opt_title_str','orbit_step',
         'party_stat_mp_display','pslot_init','rd_48c150','room_formation','room_leader_set',
         'room_member_join','room_member_leave','room_party_level','room_stats_refresh','sana_skills',
         'scene_spawn_at_door','shot_end','si_41d4a0','skill_cast','skill_stage',

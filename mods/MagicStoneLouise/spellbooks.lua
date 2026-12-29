@@ -70,7 +70,7 @@ return function(mod,owner,book,rows,lend,cn,state,apply)
     code(mod.va.mm_596620+0x4d5,char(0x66,0x3d,10,0),char(0x66,0x3d,15,0))
     local hint=text('选择魔法书和位置，确认后切换到该技能。F5 换书，Z 轮换。','Set a book and slot to equip a spell. F5 changes books, Z cycles spells.','魔法書と位置を選択。Ｆ５で本を変更、Ｚで魔法を切り替えます。')
     code(mod.va.mm_5956c0+0x304,word(mod.va.book_hint),word(ptr(hint)))
-    local info=text('每本最多登记%d个魔法。左右翻页，选中已有魔法的位置可交换。战斗时按F5换书，空位会跳过。','Set up to %d spells. Left/right turns pages. Occupied slots swap. F5 changes books.','一冊に最大%d個の魔法を登録できます。左右で本を選択し、登録済みの魔法と交換できます。')
+    local info=text('每本最多%d个魔法。左右翻页，选中占用位置可交换。F5换书。队友不会使用C书的魔法。','Up to %d spells. Left/right turns pages. F5 swaps books. Book C is manual only.','一冊に最大%d個。左右で本を選び、登録済みの魔法と交換可能。魔法書Cは手動専用。')
     code(mod.va.mm_596620+0xf0,word(mod.va.book_info),word(ptr(info)))
     local function valid(g,p)
         return (g==1 or g==2 or g==3 or g==255) and p and p>=0 and p<15
@@ -115,6 +115,7 @@ return function(mod,owner,book,rows,lend,cn,state,apply)
     end
     load()
     normalize()
+    function M.automatic(k) return group[k]==1 or group[k]==2 end
     local active={}
     function M.refresh(pick,announce)
         local n,old=state()

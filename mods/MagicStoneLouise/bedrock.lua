@@ -9,7 +9,7 @@ return function(mod,rockfall)
     -- Runtime tuning. Ticks are 16 ms simulation steps.
     local T={
         cost=6,            -- MP, charged by the native stage only on release
-        rate=32,           -- charge per tick out of 1000 (岩石落 20, about 1.6x faster)
+        rate=40,              -- 25 charge ticks, excluding the opening and release
         duration=60000/16, -- 60 seconds of active simulation (3750 steps)
         windup=40,         -- heavy strike wind-up, about twice the book smash
         contact=6,         -- contact frames held after the strike
@@ -73,9 +73,15 @@ return function(mod,rockfall)
     local tail
     local B={art=art}
     local buff,heavy,guard,counter
+    -- Only the silhouette survives loss of the ward. No attacks, timers,
+    -- damage reduction or orbit effects are kept after the native KO.
+    local emptyHands
+    function B.fallen(a)
+        return emptyHands==a
+    end
     local tick=0
-    local player
-    function B.attach(isPlayer) player=isPlayer end
+    local player,companionGuard
+    function B.attach(isPlayer,guarding) player,companionGuard=isPlayer,guarding end
     local function place()
         local w,map=game.roster.world(),game.map.get()
         if not w or w.room==0 or not map then return end
@@ -99,7 +105,7 @@ return function(mod,rockfall)
     function B.active(a) return buff~=nil and buff.a==a end
     function B.remaining(a,level) return B.active(a) and (not level or buff.level==level) and buff.left or 0 end
     function B.level() return buff and buff.level or 0 end
-    function B.clear() if buff then stop('clear') end heavy=nil end
+    function B.clear() emptyHands=nil if buff then stop('clear') end heavy=nil end
 
     -- A paid recast refills the same ward without resetting its orbit.
     function s.aim() end
@@ -162,7 +168,7 @@ return function(mod,rockfall)
         end
         -- Only the live action advances this clock. Do not replay on hit stop.
         if t==1 then cue('gather')
-        elseif t==T.windup-8 then cue(q.kind)
+        elseif t==T.windup-8 then mod.voice.attack(q.kind) cue(q.kind)
         elseif t==T.windup+T.contact+7 then cue('return') end
         if buff and t>=36 then buff.phase=(79+t)%240 end
         if t<=T.windup then
@@ -223,12 +229,20 @@ return function(mod,rockfall)
     -- Per simulation tick for the live Louise ------------------------------
     function B.step(a,b)
         tick=tick+1
+        if emptyHands then
+            local st=d(a+0x760)
+            if a~=emptyHands or st==0 or (u(st+0x44e)==0 and i(st+0x54)>0) then emptyHands=nil end
+        end
         if tail and tick-tail.at>11 then tail=nil end
         if not buff or buff.a~=a then return end
         local area,room,grid=place()
         if buff and (area~=buff.area or room~=buff.room or grid~=buff.grid) then stop('map') return end
         local st=d(a+0x760)
-        if st==0 or i(st+0x54)<=0 then stop('down') return end
+        if st==0 or i(st+0x54)<=0 then
+            if st~=0 then emptyHands=a end
+            stop('down')
+            return
+        end
         buff.left=buff.left-1
         buff.phase=(buff.phase+1)%240
         if buff.left<=0 then stop('time') return end
@@ -239,7 +253,8 @@ return function(mod,rockfall)
         local held=pad~=0 and d(pad+0x114)~=0
         local controlled=player and player(a)
         local state,action=u(b+0x38),u(b+72)
-        local guarding=controlled and held and state==5 and action==0
+        local guarding=state==5 and action==0 and ((controlled and held)
+            or (not controlled and companionGuard and companionGuard(a,b)))
         -- Movement accents only on transitions, never on the rotating idle pose.
         if controlled then
             if action==0 then
@@ -292,6 +307,14 @@ return function(mod,rockfall)
     assert(mod.hook.typed(mod.va.char_take_hit,'int __thiscall(uint32_t)',{
         pre=function(ctx)
             local a=ctx.args[1]
+            if d(a+0x1d8)==100050220 and (d(a+0x15acc)~=0 or d(a+0x15ad0)~=0) then
+                local body,st=d(a+64),d(a+0x760)
+                if body~=0 and st~=0 then
+                    ctx.louiseHp=i(st+0x54)
+                    ctx.louiseBlock=u(body+56)==5 and d(a+0x15a30)~=0
+                        and (d(a+0x15b00)==0 or d(a+0x15a48)==3)
+                end
+            end
             if not guard or guard.a~=a then return end
             local b=d(a+0x40)
             if b==0 or u(b+0x38)~=5 or d(a+0x15a30)==0 then return end
@@ -303,6 +326,13 @@ return function(mod,rockfall)
             elseif not guard.lastSound or tick-guard.lastSound>=6 then
                 cue('block')
                 guard.lastSound=tick
+            end
+        end,
+        post=function(ctx)
+            if ctx.louiseHp and not ctx.blocked then
+                local a=ctx.args[1]
+                local st=d(a+0x760)
+                if st~=0 then mod.voice.contact(a,ctx.louiseBlock,ctx.louiseHp-i(st+0x54)) end
             end
         end
     }))

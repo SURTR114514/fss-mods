@@ -13,7 +13,7 @@ return function(mod,rockfall,first)
     -- Damage = mult/1000 x (base + half her spirit), less a quarter of the foe's resistance.
     local T={
         cost=6,               -- MP
-        rate=14,              -- charge per tick out of 1000, about 1.2 s
+        rate=25,              -- 40 charge ticks, excluding the opening and release
         life=375,             -- 6 s on the move
         base=30,mult=800,     -- one blow
         again=50,             -- the same foe is not hit again within 0.8 s
@@ -24,7 +24,7 @@ return function(mod,rockfall,first)
         pull=.35,fall=10,     -- free fall: gain per tick, top speed
         seek=.45,             -- share of its decisions that turn towards a foe
         climb=14,             -- the steepest step it can take
-        drop=280,             -- in the air: how far below her feet the ground may be
+        drop=280,             -- vertical reach when tracking enemies below the storm
         recheck=8,            -- ticks an answer about her footing stays good
     }
     if first then T.cost,T.base,T.half,T.high=10,70,46,180 end
@@ -150,7 +150,7 @@ return function(mod,rockfall,first)
         if not kept or kept.grid~=g or clock-kept.at>=T.recheck then kept={grid=g,at=clock,list=shelves(world)} end
         U.asked=(U.asked or 0)+1
         known={area=area,room=room,grid=g,x=x,feet=feet,air=air,at=clock,planks=kept.list,
-            y=surface(g,kept.list,x,feet,24,air and T.drop or 24)}
+            y=surface(g,kept.list,x,feet,air and 0 or 24,air and min(128,d(g+0x2c1034))*CELL-feet or 24)}
         if known.y then good=known return known end
         return nil,'no floor'
     end

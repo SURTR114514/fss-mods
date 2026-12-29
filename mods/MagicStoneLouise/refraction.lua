@@ -11,7 +11,7 @@ return function(mod,rockfall,louise)
     -- Tuning. Ticks are 16 ms.
     local T={
         cost=12,
-        charge=3000/16,       -- 3 s of chanting
+        charge=100,       -- same slow tier as Sana 20121, 1.6 s
         duration=60000/16,    -- 60 s
         warn=250,             -- the last 4 s flicker
         lost=90,              -- frames without the party before it is dropped
@@ -104,9 +104,15 @@ return function(mod,rockfall,louise)
             R.stats.forgot=(R.stats.forgot or 0)+1
         end
     end
+    local companion,prepare
+    function R.onCompanion(f,pre) companion,prepare=f,pre end
     assert(mod.hook.typed(mod.va.actor_ai,'int __thiscall(uint32_t,int,uint32_t,int)',{
         pre=function(ctx)
             lift()
+            local who=ctx.args[1]
+            if prepare and ctx.args[2]==0 and d(who+0x1d8)==louise and d(who+0x1dc)==1 then
+                prepare(ctx,who,ctx.args[3])
+            end
             if not next(hidden) or event() then return end
             local w=world()
             if not w then return end
@@ -125,7 +131,14 @@ return function(mod,rockfall,louise)
                 forget(a,function(t) return d(t+0x1dc)==2 end)
             end
         end,
-        post=lift
+        post=function(ctx)
+            if ctx.restoreParty then ctx.restoreParty(ctx) end
+            lift()
+            local a=ctx.args[1]
+            if companion and ctx.args[2]==0 and d(a+0x1d8)==louise and d(a+0x1dc)==1 then
+                companion(a,ctx.args[3])
+            end
+        end
     }))
     -- Every blow and shot looks for someone to land on: that is what gives a
     -- companion away. Louise's own are told by what she does (see tick).
@@ -235,7 +248,7 @@ return function(mod,rockfall,louise)
     ffi.copy(s.record,rockfall.record,0x300)
     s.record[0x2d4/4],s.record[0x2d8/4]=T.cost,s.rate
     s.record[0xac/4]=0x10000+135 -- extra cell of the private HUD sheet
-    -- The game adds a whole number per tick: 5, 5, 6 make 3 seconds.
+    -- Distribute the 1000 charge units over the configured ticks.
     function s.pace(age)
         local per=1000/T.charge
         return floor((age+1)*per)-floor(age*per)

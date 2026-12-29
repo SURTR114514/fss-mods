@@ -17,6 +17,7 @@ return function(mod,louise)
         s.label=cn and s.zh or mod.va.en and s.en or assert(jp[key])
         ffi.copy(ffi.cast('uint8_t*',s.record)+4,s.label,#s.label+1)
         records[s.address]=s
+        s.voiceKey=key
         book[key]=s
         book[#book+1]=s
     end
@@ -71,7 +72,6 @@ return function(mod,louise)
         for _,s in ipairs(book) do if all or s.level<=level then n=n+1 end end
         if n==known and settled then return end
         if n<known and chanting then return end
-        if settled and n>known then showName=180 end
         mod.log('Spells known',n,'of',#book,'level',level)
         known,settled=n,true
         menu.refresh()
@@ -81,6 +81,103 @@ return function(mod,louise)
     function S.refuse() refused=30 end
     function S.spell(key) return book[key] end
     function S.isSpell(addr) return records[addr]~=nil end
+
+    -- The game keeps the pre/post combat snapshots until F1 is dismissed.
+    -- Render Louise's actual unlocks from those levels, independently of page
+    -- assignments. Never lend a skill row or change the member while it saves.
+    -- Use the SE list APIs used by the loader's own Options pages.
+    local addRow=ffi.cast('int (__thiscall *)(uint32_t,int,int)',assert(mod.sym.va('ui_list_add')))
+    local setText=ffi.cast('void (__thiscall *)(uint32_t,int,int,const char*)',assert(mod.sym.va('ui_list_text')))
+    local function titleOf(win)
+        local controls=d(win+0x48)
+        if controls==0 then return end
+        local title=d(controls)
+        if title==0 or d(title+12)~=32 or d(title+16)~=7 then return end
+        local rows=d(title+0x17c)
+        local cell=rows~=0 and d(rows+12) or 0
+        local text=cell~=0 and d(cell) or 0
+        if text==0 or u(text+8)>80 or d(text)==0 then return end
+        local str={}
+        for j=0,u(text+8)-1 do str[j+1]=m.read_cstr(d(text)+36*j,3) end
+        return table.concat(str)
+    end
+    local pages
+    local function showPage(p)
+        local start=4*(p.page-1)
+        for j=1,4 do
+            local item=p.items[start+j]
+            setText(p.list,j-1,0,item and item.label or ' ')
+        end
+        setText(p.heading,0,0,p.caption..'  '..p.page..'/'..p.total)
+        p.since=tonumber(ffi.C.GetTickCount())
+        mod.log('Learned page',p.page,p.total)
+    end
+    -- Only unusually long unacknowledged sequences need another page.
+    -- The stock list has four rows. Keep the original focus and controls.
+    function S.turnLearnedPage()
+        local p=pages
+        if not p then return end
+        -- The entrance animation pushes a temporary window and removes another.
+        -- Match the live window by identity before accessing either control.
+        if d(p.slot+8)~=1 or d(p.slot+0xa10)~=louise then pages=nil return end
+        local count,windows=u(p.mgr+6),d(p.mgr)
+        if not count or count<1 or count>u(p.mgr+4) or windows==0 then pages=nil return end
+        local live=false
+        for i=0,count-1 do
+            if d(windows+4*i)==p.panel then live=true break end
+        end
+        if not live or d(p.panel+72)~=p.controls or d(p.controls+4)~=p.list or d(p.controls)~=p.heading
+            or d(p.panel+4)~=1 or u(p.panel+78)~=2 then
+            pages=nil
+            return
+        end
+        if (tonumber(ffi.C.GetTickCount())-p.since)%4294967296>=3000 then
+            p.page=p.page%p.total+1
+            showPage(p)
+        end
+    end
+    function S.learnedPanel(grid,slot,name)
+        pages=nil
+        local win=d(grid)
+        if win==0 or d(win+20)~=480 or d(win+24)~=372 or u(win+78)~=5 then return end
+        local title=titleOf(win)
+        if not title or not title:find(name,1,true) then return end
+        local mgr=d(win)
+        if mgr==0 then return end
+        local count=u(mgr+6)
+        if count<2 or count>u(mgr+4) or d(mgr)==0 then return end
+        local top=d(mgr)+4*(count-1)
+        if d(top-4)~=win then return end
+        local panel=d(top)
+        if panel==0 or d(panel+20)~=256 or d(panel+24)~=192 or u(panel+78)~=2 or d(panel+72)==0 then return end
+        local list=d(d(panel+72)+4)
+        if list==0 or d(list)~=panel or d(list+12)~=40 or d(list+16)~=48 then return end
+        local h=d(list+0x174)
+        if h==0 or d(h+4)~=4 or d(h+8)~=1 or d(h+16)~=0 then return end
+        local function level(p) return d(p+0xdc)+d(p+0xe4) end
+        local first,last=level(slot+12),level(slot+0x4f8)
+        if first<1 or last>23 or first>=last then return end
+        local items={}
+        for _,spell in ipairs(book) do
+            if spell.level>first and spell.level<=last then
+                items[#items+1]=spell
+            end
+        end
+        for j=1,math.min(#items,4) do
+            local row=addRow(list,0,0)
+            if row~=j-1 then return end
+            setText(list,row,0,items[j].label)
+        end
+        for j,item in ipairs(items) do mod.log('Learned spell',item.voiceKey,first,last,j-1) end
+        if #items>4 then
+            local caption=titleOf(panel)
+            if not caption then return end
+            pages={page=1,total=math.ceil(#items/4),items=items,caption=caption,
+                slot=slot,mgr=mgr,panel=panel,
+                controls=d(panel+72),heading=d(d(panel+72)),list=list}
+            showPage(pages)
+        end
+    end
 
     -- Three original Stella records and the selected spell in the actor's
     -- runtime array, never the persistent party skill list. The actor can
@@ -99,6 +196,24 @@ return function(mod,louise)
         end
         if d(p+0x2f8)~=1 then m.write_u32(p+0x2f8,1) end
         return p
+    end
+    -- The command executor searches the live actor by action id. AI choices
+    -- never change the human's focus, page, HUD or persistent skill array.
+    function S.allowed(key)
+        local s=book[key]
+        if not settled or not s then return false end
+        for k=1,known do if book[k]==s then return menu.automatic(k) end end
+        return false
+    end
+    function S.prepare(a,b,id,spell)
+        if u(b+72)~=0 or u(a+0xc764)>64 then return false end
+        if spell then
+            local p=slot(a,id,spell.address)
+            if not p then return false end
+            ffi.copy(ffi.cast('void*',p),spell.record,0x2f8)
+            return p
+        end
+        return id>=10301 and id<=10303 and slot(a,id,catalog+(12+id-10301)*768)~=nil
     end
     local combos=ffi.new('uint32_t[8][16]',{
         {1,10301,3,2,10,300,210,0,8,3,0,0,0,2,0,0},
@@ -188,9 +303,10 @@ return function(mod,louise)
     function S.launch(q)
         if not matches(q,q.a,q.b,game.roster.world()) then return end
         local e={a=q.a,b=q.b,room=q.room,grid=q.grid,area=q.area,spell=q.spell,t=0}
-        q.spell.aim(e)
+        q.spell.aim(e,q.ai)
         live[#live+1]=e
         q.spell.launch(e)
+        mod.voice.launch(q)
         if REVEAL[q.spell] then
             book.refraction.refraction.reveal(louise,'spell')
         end
@@ -414,3 +530,4 @@ return function(mod,louise)
     }))
     return S
 end
+

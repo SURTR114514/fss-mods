@@ -20,7 +20,7 @@ return function(mod,rockfall)
     -- Damage = mult/1000 x (base + half her spirit), less a quarter of the foe's resistance.
     local T={
         cost=45,              -- MP. The dearest original spell takes 22
-        rate=14,              -- charge per tick out of 1000 (岩石落 20)
+        rate=20,              -- 50 charge ticks, excluding the opening and release
         first=70,             -- the sky opens before the first sword lands
         life=1875,            -- 30 s of rain
         every=6.9,            -- mean ticks between swords, about nine a second
@@ -257,6 +257,7 @@ return function(mod,rockfall)
         end
         gap=gap or {top=view.y0,y=floor(feet)}
         q.last=add(q,world,x,view,gap,4,GIANT)
+        mod.voice.finale()
         cue('fall')
     end
 

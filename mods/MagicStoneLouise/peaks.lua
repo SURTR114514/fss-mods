@@ -12,7 +12,7 @@ return function(mod,rockfall,terrain,camera,level)
     -- Damage = mult/1000 x (base + half her spirit), less a quarter of the foe's resistance.
     local T={
         cost=5,               -- MP
-        rate=18,              -- charge per tick out of 1000, about 0.9 s
+        rate=30,              -- 34 charge ticks, excluding the opening and release
         base=60,mult=1300,    -- one blow for each foe
         -- Each column: tick it lands its blow, the stretch of ground it covers, how
         -- high it reaches, how much harder than usual it throws, camera shake.
@@ -257,9 +257,8 @@ return function(mod,rockfall,terrain,camera,level)
     ffi.copy(s.record,rockfall.record,0x300)
     s.record[0x2d4/4],s.record[0x2d8/4]=T.cost,T.rate
     s.record[0xac/4]=0x10000+(level==2 and 141 or 138) -- extra cell of the private HUD sheet
-    -- Only from the ground.
+    -- Airborne casts project onto the same floor as Quake.
     function s.ready(a,b)
-        if d(b+36)==0 then return false,'in the air' end
         local o,why=terrain.footing(b)
         return o~=nil,why
     end

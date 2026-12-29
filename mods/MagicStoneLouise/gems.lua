@@ -11,7 +11,7 @@ return function(mod,rockfall,louise)
     -- Tuning. Ticks are 16 ms.
     local T={
         base=4,           -- MP, plus one for every stone
-        charge=3000/16,   -- 3 s until the seal is open and the first stone is there
+        charge=100,       -- same slow tier as Sana 20121, 1.6 s
         every=1000/16,    -- one more each second
         most=7,
         mercy=40,         -- ticks without another hit after a stone broke (a party member's own value)
@@ -176,7 +176,7 @@ return function(mod,rockfall,louise)
     ffi.copy(s.record,rockfall.record,0x300)
     s.record[0x2d4/4],s.record[0x2d8/4]=s.cost,s.rate
     s.record[0xac/4]=0x10000+136 -- extra cell of the private HUD sheet
-    -- The game adds a whole number per tick: 5, 5, 6 make 3 seconds.
+    -- Distribute the 1000 charge units over the configured ticks.
     function s.pace(age)
         local per=1000/T.charge
         return floor((age+1)*per)-floor(age*per)

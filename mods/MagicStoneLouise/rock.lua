@@ -151,6 +151,7 @@ return function(mod)
             -- With a bigger stone, keep the palm and the ground contact
             -- point fixed. Airborne downshots retain their full descent.
             q.floorLift=q.aim==2 and d(b+36)~=0 and foot-800 or 0
+            mod.voice.attack('orb')
             play(q,2,-345)
         end
         local age=elapsed*p[5]/q.duration

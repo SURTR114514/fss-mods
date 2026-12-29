@@ -11,7 +11,7 @@ return function(mod,rockfall,terrain)
     -- Damage = mult/1000 x (base + half her spirit), less a quarter of the foe's resistance.
     local T={
         cost=6,               -- MP
-        rate=14,              -- charge per tick out of 1000, about 1.2 s
+        rate=25,              -- 40 charge ticks, excluding the opening and release
         base=60,mult=1300,    -- one blow for each foe
         waves={               -- tick, how far it reaches to each side, camera shake
             {at=4,reach=46,shake=1},

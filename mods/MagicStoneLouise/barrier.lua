@@ -23,11 +23,10 @@ return function(mod,rockfall,glass)
 
     -- Tuning. Ticks are 16 ms, lengths are pixels.
     local T={
-        {cost=5, rate=16,hp=10,w=48,h=128,life=900, magic=false,zh=string.char(213,207,177,218),en='Barrier'},
-        {cost=10,rate=16,hp=24,w=64,h=176,life=1200,magic=true, zh=string.char(213,207,177,218,162,242),en='Barrier II'},
+        {cost=5, rate=30,hp=10,w=48,h=128,life=900, magic=false,zh=string.char(213,207,177,218),en='Barrier'},
+        {cost=10,rate=30,hp=24,w=64,h=176,life=1200,magic=true, zh=string.char(213,207,177,218,162,242),en='Barrier II'},
         ahead=80,near=40,     -- distance in front of her, and the least she accepts
         slope=24,             -- how uneven the floor under it may be
-        drop=280,             -- in the air: how far below her feet the ground may be
         room=64,              -- least head room; a lower ceiling cuts the rock short
         rise=64,solid=8,      -- ticks to grow; foes are pushed out from this one on
         reach=160,            -- a cut-off foe this close goes for the rock
@@ -137,14 +136,15 @@ return function(mod,rockfall,glass)
         local feet=floor((i(b+8)+i(b+16))/100)
         -- On the ground the floor ahead must be about level with her. In the air
         -- the rock still grows out of the first real floor below, never in midair.
-        local below=d(b+36)==0 and T.drop or 40
+        local air=d(b+36)==0
+        local from,to=air and feet or feet-40,air and rows*CELL or feet+40
         local why='no floor'
         local planks=shelves(world)
         for far=T.ahead,T.near,-8 do
             local cx,half=mid+dir*far,L.w/2
             local low,high
             for _,off in ipairs({6-half,0,half-6}) do
-                local top,ours=surface(g,cols,rows,planks,cx+off,feet-40,feet+below)
+                local top,ours=surface(g,cols,rows,planks,cx+off,from,to)
                 if not top then low=nil why='no floor' break end
                 if ours then low=nil why='on glass' break end
                 low,high=max(low or top,top),min(high or top,top)

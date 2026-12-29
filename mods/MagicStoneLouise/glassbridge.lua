@@ -9,7 +9,7 @@ return function(mod,rockfall)
     -- Runtime tuning. Ticks are 16 ms simulation steps, lengths are pixels.
     local T={
         cost=4,          -- MP, charged by the native stage only on release
-        rate=28,         -- charge per tick out of 1000 (岩石落 20, 磐岩加护 32)
+        rate=35,              -- 29 charge ticks, excluding the opening and release
         grow=6,          -- ticks per 32 px cell, about 0.1 s
         cells=40,        -- longest bridge
         life=1875,       -- 30 seconds, counted from the last cell
@@ -185,8 +185,8 @@ return function(mod,rockfall)
     local function edge(a,b)
         local area,room,grid=place()
         if not area then return nil,'map' end
-        if d(b+36)==0 then return nil,'air' end
-        local under=d(b+0x284)
+        local air=d(b+36)==0
+        local under=air and 0 or d(b+0x284)
         if under~=0 and not settled(under) then return nil,'moving floor' end
         local list=objects(under)
         local cols,rows=dims(grid)
@@ -196,13 +196,25 @@ return function(mod,rockfall)
         local feet=floor((i(b+8)+i(b+16))/100)
         local limit=cols*CELL
         local x,y,ref
-        -- Only her heels may still be on the ledge.
-        for off=half-1,-half,-1 do
+        -- Match her heel on the ground. In the air use the first bank below
+        -- her footprint, including the lip she just jumped past within reach.
+        local from,to=air and feet or feet-1,air and rows*CELL or feet+1
+        for off=half-1,-half-(air and T.reach or 0),-1 do
             local at=mid+dir*off
             if at>=0 and at<limit then
-                local top,mark=find(grid,rows,at,feet-1,feet+1)
-                if not top then top,mark=object(list,at,feet-1,feet+1),0 end
-                if top then x,y,ref=at,top,mark break end
+                local top,mark=find(grid,rows,at,from,to)
+                if air then
+                    for _,p in ipairs(list) do
+                        if at>=p.x0 and at<p.x1 and p.y>=from and p.y<=to and (not top or p.y<top) then
+                            top,mark=p.y,0
+                        end
+                    end
+                elseif not top then top,mark=object(list,at,from,to),0 end
+                if top then
+                    x,y,ref=at,top,mark
+                    if not air or y==from then break end
+                    to=y-1
+                end
             end
         end
         if not x then return nil,'no floor' end
