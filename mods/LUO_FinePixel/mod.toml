@@ -1,7 +1,7 @@
 [mod]
 id = "LUO_FinePixel"
 name = "Item Icons"
-version = "0.2.3-preview.1"
+version = "0.2.4-preview.1"
 description = "Gives 294 of the 306 bag items a hand-drawn pixel icon of their own, shown at 64x64 in enlarged windows."
 authors = ["LuoTianYi"]
 target_games = ["sotes_en"]

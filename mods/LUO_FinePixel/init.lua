@@ -1,4 +1,4 @@
--- LUO_FinePixel 0.2.3-preview.1: every bag item gets an icon of its own.
+-- LUO_FinePixel 0.2.4-preview.1: every bag item gets an icon of its own.
 -- finepixel.bin holds only art made for this mod: two bag plates and one cell per item, plus colours
 -- for the palette slots the game leaves unused. The game's own 256 cells and palette are read from
 -- the player's copy at start, the new cells go below them, and each item row is pointed at its cell.
@@ -7,8 +7,10 @@
 -- mods/LUO_FinePixel.dll adds the 64x64 version on top when the window is large enough.
 local ffi=require('ffi')
 local m,game,res=mod.mem,mod.game,mod.res
-local SHEET=1451                   -- DATA number of the icon sheet in sotes.exe
-local build=m.read_u32(m.base()+m.read_u32(m.base()+0x3c)+8)
+-- DATA 1451 is also a dialogue portrait in sotesd.dll. A nil/zero overlay
+-- handle matches every module, even though the two EXE banks report module 0.
+local SHEET,exe=1451,m.base()
+local build=m.read_u32(exe+m.read_u32(exe+0x3c)+8)
 if build~=0x6b21e77b and build~=0x6b21e796 then mod.log('Unsupported SE build') return end
 local BANKS=build==0x6b21e796 and {56,446} or {60,450} -- menu and pickup sprites
 local TABLE,ROW,ICON=assert(mod.sym.va('item_table')),940,0x54
@@ -35,7 +37,7 @@ for i=0,count-1 do
     end
     rows[i]=p
 end
-local stock=assert(res.read('DATA',SHEET),'icon sheet')
+local stock=assert(res.read('DATA',SHEET,exe),'icon sheet')
 local old=assert(game.sprites.decode(stock))
 assert(old.w==256 and old.h==1024,'icon sheet size')
 for _,b in ipairs(BANKS) do
@@ -83,8 +85,8 @@ local ok,why=pcall(function()
         end
         done=done+1
     end
-    undo[#undo+1]=function() res.clear('DATA',SHEET) return refresh() end
-    assert(res.set('DATA',SHEET,blob),'icon sheet refused')
+    assert(res.set('DATA',SHEET,blob,exe),'icon sheet refused')
+    undo[#undo+1]=function() res.clear('DATA',SHEET,exe) return refresh() end
     refresh()
 end)
 if not ok then
