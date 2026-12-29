@@ -1,0 +1,45 @@
+[mod]
+id = "LUO_console"
+name = "Debug Console"
+version = "0.3.1-preview.1"
+description = "A graphical debug console with 51 commands for monsters, bosses, items, levels, warps, story flags and save backups. Opens with the ~ key."
+authors = ["LuoTianYi"]
+target_games = ["sotes_en"]
+
+[loader]
+api = "1.21"
+min_version = "0.2.4"
+
+[locale.en]
+name = "Debug console"
+description = "Graphical test tools: spawn foes, give items, set levels, warp"
+details = "A graphical console for testing and mod making. Press ~, the key below Esc, to open or close it. Click the buttons or type; there are 51 commands.\n[Party] Heal, invincibility, levels, status ailments, instant chanting, change the leader, remove or add members, play solo.\n[Foes] Spawn monsters and bosses, freeze them, set their health, unbeatable dummies, one-hit kills, clear the room.\n[Map and items] Warp to rooms, enter story boss fights, remember places, click to teleport, give, take or drop items, set money.\n[Story and view] Read and change story flags, reset a room, show frame rate, position and hit boxes, pause, step, slow motion, hide the HUD.\n[Saves] Back up, restore, block saving, and record one-click scenes.\n[Language] Switch EN, JP and CN at the top left. It starts in English and remembers your choice. Commands accept names in all three languages; Tab completes them.\n[Settings] Options > Debug console: switch it off, or open it with Insert, Pause or Home instead.\n[Important] Commands in red change your save. Before the first command that alters the game, your saves are backed up to the user-backup folder. Use a spare save where possible. You do not need this mod for normal play."
+
+[locale.ja]
+name = "デバッグコンソール"
+description = "敵の出現、アイテム入手、レベル変更、移動ができるテスト用ツール"
+details = "テストやMOD制作のための画面つきコンソールです。Escの下の ~ キーで開閉します。ボタンでも入力でも操作でき、コマンドは51個あります。\n【仲間】全回復、無敵、レベル変更、状態異常、詠唱の即時完了、リーダー交代、仲間を外す・加える、単独行動。\n【敵】敵やボスの出現、行動の停止、体力の変更、倒れない的、一撃必殺、部屋の敵を消す。\n【マップとアイテム】部屋への移動、ストーリーのボス戦、場所の記憶、クリックで瞬間移動、アイテムの入手・削除・ドロップ、所持金の変更。\n【物語と画面】ストーリーフラグの確認と変更、部屋の仕掛けの復元、フレームレート・座標・判定枠の表示、一時停止、コマ送り、スロー、画面表示を隠す。\n【セーブ】バックアップ、復元、セーブ禁止、ワンクリックで実行するシーンの記録。\n【言語】左上で EN、JP、CN を切り替えます。初回は英語で、選択は記憶されます。コマンドは3言語の名前を認識し、Tabで補完できます。\n【設定】オプション → デバッグ設定：オン・オフと、開くキーを Insert、Pause、Home に変更できます。\n【注意】赤字のコマンドはセーブの内容を変えます。ゲームを変えるコマンドを初めて使う前に、セーブを user-backup フォルダーへ自動でバックアップします。なるべく予備のセーブで使ってください。普通に遊ぶ場合は不要です。"
+
+[locale.zh-CN]
+name = "调试控制台"
+description = "图形化调试工具：刷怪、给物品、改等级、传送"
+details = "给测试和制作 MOD 用的图形化控制台。按 Esc 下方的 ~ 键打开或关闭，可以点按钮，也可以输入命令，共 51 条。\n【队伍】补满、无敌、改等级、异常状态、瞬间吟唱、切换队长、踢出或加入队员、单角色队伍。\n【怪物】刷怪和 Boss、停住行动、调整生命、打不死的靶子、一击必杀、清场。\n【地图与物品】传送到房间、进入主线 Boss 战、记住地点、点画面瞬移，给予、拿走或掉落物品，改金钱。\n【剧情与画面】查看和修改剧情标记、恢复房间机关，显示帧率、坐标和判定框，暂停、逐格、慢放、隐藏界面。\n【存档】备份、还原、禁止存档，以及录制一键场景。\n【语言】面板左上角切换 EN、JP、CN，默认英文，会记住上次的选择。命令能识别三种语言的名称，按 Tab 补全。\n【设置】选项 → 调试控制台：开关，以及把打开键改为 Insert、Pause 或 Home。\n【注意】红字命令会改变存档内容。第一次使用会改动游戏的命令前，会自动把存档备份到 user-backup 文件夹。请尽量在备用存档上使用；正常游玩不需要安装。"
+
+[config.enabled]
+type = "bool"
+default = true
+label = "Console"
+
+[config.key]
+type = "int"
+default = 1
+min = 1
+max = 4
+label = "Open key"
+
+[config.lang]
+type = "int"
+default = 1
+min = 1
+max = 3
+label = "Language (1 EN, 2 JP, 3 CN)"

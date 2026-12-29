@@ -1,0 +1,26 @@
+[mod]
+id = "MagicStoneWideFix"
+name = "Widescreen Fixes"
+version = "0.2.1"
+description = "Repairs missing school gate and wall tiles and the shifted TARGET marker when the game runs in widescreen."
+authors = ["LuoTianYi"]
+target_games = ["sotes_en"]
+
+[loader]
+api = "1.21"
+min_version = "0.2.4"
+
+[locale.en]
+name = "Widescreen fixes"
+description = "Fixes missing school gate tiles and the shifted TARGET marker"
+details = "Fixes two display problems that appear when the loader runs the game in widescreen.\n[Missing tiles] A wide screen shows more map tiles than the original limit allows, so parts of the school walls and gate went missing. This mod raises the limit.\n[TARGET marker] The marker at a monster's feet was shifted to the right in widescreen. It now stays with the selected monster.\n[What it changes] Display only. The camera, combat, targeting rules and saves are untouched, and in 4:3 the marker keeps its original position.\n[Requirements] No other mod is needed and there is nothing to set up.\n[Notes] Checked mainly in 16:9; wider screens have not been fully tested."
+
+[locale.ja]
+name = "ワイド画面修正"
+description = "ワイド画面での校門や壁の欠けと、TARGET のずれを修正"
+details = "ローダーのワイド画面で起こる2つの表示の問題を直します。\n【マップの欠け】ワイド画面では一度に描くマップの部品が元の上限を超え、校舎の壁や校門の一部が欠けていました。その上限を引き上げます。\n【TARGET 表示】敵の足元の TARGET がワイド画面で右にずれる問題を直し、選んだ敵に合わせます。\n【変更範囲】表示だけを直します。カメラ、戦闘、対象の選び方、セーブは変えません。4:3 では元の位置のままです。\n【必要なMOD】ありません。設定項目もありません。\n【補足】主に16:9で確認しました。さらに横長の画面は十分に確認していません。"
+
+[locale.zh-CN]
+name = "宽屏修复"
+description = "修复宽屏下校门、墙面缺块和 TARGET 标记偏移"
+details = "修复加载器开启宽屏后出现的两处画面问题。\n【地图缺块】宽屏一次要画的地图块更多，超出了原版的数量上限，校舍的墙面和校门会缺一块。本 MOD 提高了上限。\n【TARGET 标记】怪物脚下的 TARGET 标记在宽屏下会向右偏，现在会跟住选中的怪物。\n【影响范围】只修正显示，不改镜头、战斗和选敌规则，不写入存档。4:3 画面下标记保持原版位置。\n【依赖】不需要其他 MOD，没有设置项。\n【说明】主要在 16:9 下检查，更宽的屏幕没有完整测试。"

@@ -1,0 +1,26 @@
+[mod]
+id = "MagicStoneHDMenu"
+name = "HD Text and Pictures - Settings"
+version = "0.12.0-preview.6"
+description = "The settings pages and the F2 medicine tag of MagicStoneHD. Install both together; it does nothing on its own."
+authors = ["LuoTianYi"]
+target_games = ["sotes_en"]
+
+[loader]
+api = "1.21"
+min_version = "0.2.4"
+
+[locale.en]
+name = "HD settings menu"
+description = "Settings pages and F2 medicine tag for MagicStoneHD; install together"
+details = "The companion of MagicStoneHD. Both come in the same package and must be the same version.\nIt adds the HD settings and Heal hints pages to the game's Options and draws the medicine tag above F2.\nIt does nothing on its own. If only this part is switched off, HD text keeps the last saved settings, but the settings pages and the tag are gone."
+
+[locale.ja]
+name = "高精細表示：設定メニュー"
+description = "MagicStoneHD の設定ページとF2の薬表示。必ず一緒に導入"
+details = "MagicStoneHD（高精細表示）と組になる部分です。同じパッケージに入っており、バージョンを揃える必要があります。\nゲームのオプションに「HD表示設定」と「回復ヒント」を追加し、F2の上に薬の名札を表示します。\n単独では動きません。これだけをオフにすると、高精細文字は最後に保存した設定のまま表示され、設定ページと名札は消えます。"
+
+[locale.zh-CN]
+name = "高清修复：设置菜单"
+description = "MagicStoneHD 的设置页和 F2 用药提示，须一起安装"
+details = "MagicStoneHD（高清修复）的配套部分，两者来自同一个安装包，版本必须一致。\n它在游戏选项里加入「高清修复设置」和「快速治疗提示」两页，并绘制 F2 上方的用药名牌。\n单独安装没有效果。只关闭它时，高清文字按上次保存的设置继续显示，设置页和用药名牌会消失。"

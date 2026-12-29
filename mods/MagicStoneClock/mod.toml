@@ -1,0 +1,26 @@
+[mod]
+id = "MagicStoneClock"
+name = "60 fps Clock"
+version = "0.1.0-preview.1"
+description = "Feeds the loader's 60 fps mode from the Windows high-resolution timer for steadier frame pacing. Adds no interpolated frames."
+authors = ["LuoTianYi"]
+target_games = ["sotes_en"]
+
+[loader]
+api = "1.21"
+min_version = "0.2.4"
+
+[locale.en]
+name = "60 fps clock"
+description = "Steadier 60 fps timing without added frames; switch on if needed"
+details = "Makes the 60 fps mode run more evenly. The loader's normal mode uses a coarse clock, so waits between frames can alternate between short and long. This mod uses the Windows high-resolution timer instead.\n[What stays the same] No interpolated frames, no higher frame rate, and no change to game speed, damage, positions or saves.\n[Requirements] The loader must be set to fps=60; with any other setting this mod skips itself. It fits only the Windows version of SotES Mod Loader 0.2.4.\n[Advice] Off by default in the mod pack. Try it if motion does not feel smooth, and switch it off if you notice speed-ups, stutter or odd controls. The gain depends on your refresh rate, VSync and system load.\n[Advanced] While the game runs in the background, extra drawing is limited to about once every 8 ms. Write clock_background=0 in oss_loader.cfg to lift the limit."
+
+[locale.ja]
+name = "60fps タイマー"
+description = "高精度タイマーで60fpsを安定させます。補間なし、必要なときだけオン"
+details = "60fps モードの間隔をより均一にします。ローダーの通常モードは時計の刻みが粗く、フレームの待ち時間が長短に揺れることがあります。このMODは Windows の高精度タイマーを使います。\n【変わらないもの】フレーム補間や高フレームレート化はしません。ゲームの速さ、ダメージ、位置、セーブも変えません。\n【条件】ローダーの設定が fps=60 のときだけ働き、それ以外では自動的に何もしません。SotES Mod Loader 0.2.4 の Windows 版専用です。\n【おすすめ】MODパックでは初期設定オフです。動きが滑らかでないと感じたらオンにし、加速、カクつき、操作の異常があればオフにしてください。効果は画面のリフレッシュレート、垂直同期、PCの負荷で変わります。\n【詳細設定】バックグラウンド動作中は、余分な描画を約8ミリ秒に1回に抑えます。oss_loader.cfg に clock_background=0 と書くと解除できます。"
+
+[locale.zh-CN]
+name = "60 帧计时"
+description = "用高精度计时让 60 帧更平稳，不插帧，按需开启"
+details = "让 60 帧模式的节奏更均匀。加载器普通模式的计时较粗，画面可能忽快忽慢地交替等待；本 MOD 改用 Windows 的高精度计时。\n【不改变的内容】不插帧，不提高帧率，不改游戏速度、伤害和角色位置，不写入存档。\n【适用条件】加载器设置须为 fps=60。选用其他帧率时，本 MOD 会自动跳过。只适配 SotES Mod Loader 0.2.4 的 Windows 版。\n【建议】整合包默认关闭。觉得画面不够顺畅时再开启；如果出现加速、卡顿或操作异常，请关闭它。改善程度因显示器刷新率、垂直同步和电脑负载而异。\n【高级设置】游戏在后台仍运行时，会把额外绘制控制在约 8 毫秒一次。可在 oss_loader.cfg 写 clock_background=0 取消这项限制。"

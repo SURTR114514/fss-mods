@@ -1,0 +1,26 @@
+[mod]
+id = "LUO_bossbar"
+name = "Boss Health Bars"
+version = "0.2.1-preview.1"
+description = "Gives each of the 12 main-story bosses its own pixel-art health bar at the top of the screen, with current and maximum HP."
+authors = ["LuoTianYi"]
+target_games = ["sotes_en"]
+
+[loader]
+api = "1.21"
+min_version = "0.2.4"
+
+[locale.en]
+name = "Boss health bars"
+description = "A pixel-art health bar for each of the 12 main-story bosses"
+details = "Each of the 12 main-story bosses has a health bar of its own at the top of the screen, painted pixel by pixel after the boss itself.\n[Included] Vile Skeleton, Lead Merkid, Stella, Baby Aquamage, Kobold Ace, Boss Org, Giant Scorpion, Trippy Myconid, Master Ghost, Wyvern, the two Skeletal Sergeants and Selene.\n[Display] Current and maximum HP. The part just lost stays for a moment before it shrinks. The two Sergeants get one bar each, left and right. The bar hides while a menu is open, fades during conversations and never covers the skill icons.\n[Not included] Bosses of extra quests and the Mystery Dungeon, boss followers and ordinary monsters. For ordinary monsters see MagicStoneMonsterHP.\n[What it changes] It only reads the game. Boss strength and saves are untouched, and there is nothing to set up.\n[Credits] Fan-made artwork based on Lizsoft's original game."
+
+[locale.ja]
+name = "ボス体力バー"
+description = "メインストーリーのボス12種に専用のドット絵体力バーを表示"
+details = "メインストーリーのボス12種に、それぞれ専用の体力バーを画面上部へ表示します。ボスの姿をもとに、ドット単位で描いています。\n【対象】はぐれガイコツ、マーキッド・リーダー、ステラ、ベビーメイジ、ハイ・コボルド、オーグ剣士、大サソリ、おばけワライタケ、マザー・ゴースト、ワイバーン、がいこつ軍曹（2体）、セレーネ。\n【表示】現在の体力と最大体力。減った分は少し残ってから縮みます。がいこつ軍曹は左右に1本ずつ表示します。メニューを開くと隠れ、会話中は薄くなって消え、スキルアイコンを隠しません。\n【対象外】追加クエストや不思議の迷宮のボス、ボスの手下、通常の敵。通常の敵は MagicStoneMonsterHP をご覧ください。\n【変更範囲】ゲームの情報を読むだけで、ボスの強さやセーブは変えません。設定項目はありません。\n【補足】Lizsoft の原作をもとに描いた二次創作です。"
+
+[locale.zh-CN]
+name = "Boss 血条"
+description = "主线 12 种 Boss 各自的像素血条，显示当前和最大生命"
+details = "主线的 12 种 Boss 各有一条专属血条，战斗时显示在画面上方，用像素逐个绘制，造型取自 Boss 本身。\n【收录】流浪骷髅、小魔术师队长、史黛拉、婴儿魔术师、高级科博尔德、奥格剑士、大蝎子、笑菇怪、修女怨灵、翼龙、骷髅军曹（两只）、塞勒涅。\n【显示】当前生命和最大生命。受伤时，失去的一段会先停留再缩短；两只骷髅军曹左右各一条。打开菜单时收起，对话时淡出，不会遮住技能图标。\n【不包括】额外任务和不思议迷宫里的 Boss、Boss 的随从以及普通怪物。普通怪物的血条见 MagicStoneMonsterHP。\n【影响范围】只读取游戏数据，不改 Boss 的能力，不写入存档，没有需要设置的项目。\n【说明】图案为依据 Lizsoft 原作绘制的同人作品。"

@@ -1,0 +1,26 @@
+[mod]
+id = "MagicStoneHD"
+name = "HD Text and Pictures"
+version = "0.12.0-preview.6"
+description = "Draws menus, dialogue, names and battle numbers at window resolution, with selectable fonts, original-art portraits and a tag that shows which medicine F2 will use."
+authors = ["LuoTianYi"]
+target_games = ["sotes_en"]
+
+[loader]
+api = "1.21"
+min_version = "0.2.4"
+
+[locale.en]
+name = "HD text and pictures"
+description = "Sharp text, fonts, battle numbers and portraits, plus an F2 medicine tag"
+details = "Draws the game's low-resolution text at the resolution of your window, so it stays sharp when enlarged.\n[What becomes HD] Menus, lists and title text; dialogue and character names; party HP and MP; skill names, MP cost and enemy names; damage, healing and experience numbers. In enlarged windows, portraits use the game's own original art. Each group has its own switch.\n[Fonts] Change the font in the game with a live preview. English, Japanese and Chinese each remember their own choice. Only installed fonts are listed, and missing characters are filled in from a fallback font.\n[Heal hints] When someone is hurt or poisoned, a tag above F2 shows the medicine to be used, how many are left and who gets it. It can be switched off, and it never changes the game's own choice.\n[Settings] Options > HD settings, and Options > Heal hints.\n[Works with] With LUO_FinePixel, the tag shows 64x64 icons. MagicStoneMonsterHP needs this mod to draw its bars and numbers.\n[Notes] Install SimHei for Chinese and Windows' Japanese supplemental fonts for Japanese. Name plates, levels, money and the title logo are still the original pictures."
+
+[locale.ja]
+name = "高精細表示"
+description = "文字、数字、顔を高精細に表示。フォント変更とF2の薬表示つき"
+details = "低解像度の文字をウィンドウの解像度で描き直し、拡大してもくっきり表示します。\n【対象】メニュー、一覧、タイトルの文字、会話と人物名、仲間のHPとMP、技名、消費MP、敵の名前、ダメージ、回復、経験値の数字。拡大表示では顔に原作の絵を使います。それぞれ個別に切り替えられます。\n【フォント】ゲーム内でプレビューしながら変更でき、日本語、英語、中国語の選択を別々に記憶します。インストール済みのフォントだけが表示され、足りない文字は予備のフォントで補います。\n【回復ヒント】負傷や毒のとき、F2の上に使う薬、残りの数、対象を表示します。オフにもできます。薬の選び方は変えません。\n【設定】オプション → HD表示設定、オプション → 回復ヒント。\n【組み合わせ】LUO_FinePixel があると薬のアイコンが64×64になります。MagicStoneMonsterHP の表示にはこのMODが必要です。\n【補足】日本語では Windows の日本語補助フォント、中国語では SimHei の導入をおすすめします。名札、レベル、所持金、タイトルロゴは元の画像のままです。"
+
+[locale.zh-CN]
+name = "高清修复"
+description = "高清文字、可换字体、战斗数字和头像，附 F2 用药提示"
+details = "把游戏里的低分辨率文字改为按窗口分辨率绘制，画面放大后仍然清晰。\n【高清内容】菜单、列表和标题文字，剧情对话和人物姓名，队伍的生命与 MP 数值，技能名、MP 消耗和怪物名，伤害、恢复和经验跳字；放大窗口时改用游戏自带的角色原画做头像。每一类都可以单独开关。\n【字体】可在游戏里换字体并即时预览，中文、日文、英文各自记住选择。只会列出电脑上已经安装的字体，缺字时自动用备用字体补上。\n【快速治疗提示】有人受伤或中毒时，在 F2 上方显示将要使用的药、剩余数量和治疗对象，也可单独关闭。它只负责提示，不改变游戏的选药规则。\n【设置】选项 → 高清修复设置；选项 → 快速治疗提示。\n【搭配】装有 LUO_FinePixel 时，用药提示会显示 64×64 图标；MagicStoneMonsterHP 需要本 MOD 才能显示血条和数字。\n【说明】简体中文建议安装黑体（SimHei），日文建议安装 Windows 日语补充字体。名牌、等级、金币和标题标志仍是原版图片。"

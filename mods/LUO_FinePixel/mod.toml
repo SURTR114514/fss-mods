@@ -1,0 +1,26 @@
+[mod]
+id = "LUO_FinePixel"
+name = "Item Icons"
+version = "0.2.3-preview.1"
+description = "Gives 294 of the 306 bag items a hand-drawn pixel icon of their own, shown at 64x64 in enlarged windows."
+authors = ["LuoTianYi"]
+target_games = ["sotes_en"]
+
+[loader]
+api = "1.21"
+min_version = "0.2.4"
+
+[locale.en]
+name = "Item icons"
+description = "Redrawn icons for 294 of 306 bag items, 64x64 in enlarged windows"
+details = "Redraws the icons of 294 of the 306 bag items in pixel art, one by one. Many items shared a picture in the original; now each of these has a cell of its own. The other 12 keep the original icon.\n[Display] Windows enlarged to 2x or more show the 64x64 icons; smaller ones use a 32x32 version. The original windows, cursor and overlaps are unchanged.\n[Style] Drawn pixel by pixel after the shapes, angles, colours and shading of the originals. Items of one kind, such as the four herbs, look alike on purpose.\n[What it changes] Pictures only. Names, stats, prices and counts stay as they are, nothing is written to your save, and you can switch it off at any time.\n[Notes] The 64x64 icons need the loader's D3D11 display, which the mod pack sets up. Do not combine with other mods that change item icons.\n[Credits] Fan-made artwork redrawn from Lizsoft's original game."
+
+[locale.ja]
+name = "アイテムアイコン"
+description = "アイテム306種中294種の描き直しアイコン。拡大表示では64×64"
+details = "持ち物306種のうち294種のアイコンを、ドット絵で1つずつ描き直しました。元のゲームでは同じ絵を共有していたアイテムにも、それぞれ専用の枠があります。残り12種は元のアイコンのままです。\n【表示】ウィンドウを2倍以上に拡大すると64×64、小さいときは32×32で表示します。元のウィンドウ、カーソル、重なり方は変わりません。\n【描き方】原作の形、角度、色、陰影に合わせてドット単位で描いています。4種の薬草など、同じ系統のものは意図的に同じ見た目にしています。\n【変更範囲】絵だけを変えます。名前、性能、値段、個数は変わらず、セーブにも書き込みません。いつでもオフにできます。\n【注意】64×64の表示にはローダーの D3D11 表示が必要です（MODパックでは設定済み）。アイテムアイコンを変える他のMODとは併用しないでください。\n【補足】Lizsoft の原作をもとに描き直した二次創作です。"
+
+[locale.zh-CN]
+name = "物品图标"
+description = "306 件背包物品中 294 件的重画图标，放大窗口时为 64×64"
+details = "为背包 306 件物品中的 294 件逐件重画像素图标。原版有许多物品共用同一张图，现在这些物品都有自己的一格。另外 12 件保留原版图标。\n【显示】窗口放大到两倍或以上时显示 64×64 图标，较小的窗口使用 32×32 版本。原版的窗口、光标和遮挡关系不变。\n【画法】照原版的形状、角度、配色和明暗，用像素方式绘制。同类物品（例如四种药草）有意保持同一个样子。\n【影响范围】只换图标，不改物品的名称、属性、价格和数量，也不写入存档，随时可以停用。\n【注意】64×64 图标需要加载器的 D3D11 画面（整合包已配置）。不要和其他修改物品图标的 MOD 同时使用。\n【说明】图标为依据 Lizsoft 原作重画的同人作品。"

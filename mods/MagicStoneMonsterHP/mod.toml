@@ -1,0 +1,26 @@
+[mod]
+id = "MagicStoneMonsterHP"
+name = "Monster Health Bars"
+version = "0.3.1"
+description = "Shows a small health bar above wounded monsters and the target's current and maximum HP at the bottom right. Needs MagicStoneHD."
+authors = ["LuoTianYi"]
+target_games = ["sotes_en"]
+
+[loader]
+api = "1.21"
+min_version = "0.2.4"
+
+[locale.en]
+name = "Monster health bars"
+description = "Bars over wounded monsters, and the target's exact health"
+details = "Makes the health of ordinary monsters visible.\n[Overhead bars] A short bar appears above a monster once it is wounded, one for each. Below 35% it flashes red in the game's own rhythm; at full health or after defeat it is hidden.\n[Target health] The target frame at the bottom right shows current / maximum HP.\n[Required] MagicStoneHD must be installed and switched on, because it draws the bars and numbers. They are hidden when HD display is off.\n[What it changes] It only reads health values. Monster strength and saves are untouched. The large bars of story bosses come from LUO_bossbar; both can be used together."
+
+[locale.ja]
+name = "モンスター体力バー"
+description = "傷ついた敵の頭上バーと、右下に対象の体力を表示"
+details = "通常の敵の体力を見えるようにします。\n【頭上のバー】傷ついた敵の頭上に短いバーを1体ずつ表示します。35%を下回ると、ゲーム本来のリズムで赤く点滅します。体力が満タンのときと倒した後は表示しません。\n【対象の体力】右下のターゲット枠に「現在 / 最大」の体力を表示します。\n【必要なMOD】描画に MagicStoneHD（高精細表示）を使うため、導入して有効にしてください。HD表示をオフにすると、こちらも隠れます。\n【変更範囲】体力を読むだけで、敵の強さやセーブは変えません。メインストーリーのボスの大きなバーは LUO_bossbar が表示し、併用できます。"
+
+[locale.zh-CN]
+name = "怪物血条"
+description = "受伤怪物的头顶血条，和右下角目标的具体血量"
+details = "给普通怪物加上看得见的生命值。\n【头顶血条】怪物受伤后，头顶出现一条短血条。多只怪物各有一条，低于 35% 时按游戏原有的节奏变红闪烁；满血或倒下时隐藏。\n【目标血量】右下角的目标框里显示「当前 / 最大」生命。\n【前置】必须安装并开启 MagicStoneHD（高清修复），血条和数字由它绘制。关掉高清总开关后，这些显示也会隐藏。\n【影响范围】只读取生命值，不改怪物能力，不写入存档。主线 Boss 的大血条由 LUO_bossbar 提供，两者可以同时使用。"

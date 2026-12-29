@@ -1,0 +1,26 @@
+[mod]
+id = "LUO_Smartpet"
+name = "Smart Pet"
+version = "1.1.1"
+description = "Chiffon flies out to collect nearby coins and dropped items by herself while she and Arche are in the party."
+authors = ["LuoTianYi"]
+target_games = ["sotes_en"]
+
+[loader]
+api = "1.21"
+min_version = "0.2.4"
+
+[locale.en]
+name = "Smart pet"
+description = "Chiffon picks up nearby coins and drops by herself"
+details = "While Arche and Chiffon are both in the party, Chiffon flies out to pick up nearby coins and items dropped by monsters. No key is needed, and any member may lead.\n[Range] Within 320 pixels of the leader, starting with the drop closest to Chiffon, one after another.\n[Original rules] The money limit, bag space and pickup messages all work as before. Items that do not fit stay on the ground and are tried again after about 2 seconds. With a full purse she ignores coins.\n[What she won't do] She does not open fixed treasure chests, trigger devices or conversations, or change drop rates. She waits during story scenes and menus.\n[Known limits] She flies in a straight line and may pass through platforms or walls. Drops in deep pits or out of range may be missed.\n[Settings] None, and nothing new is added to your save."
+
+[locale.ja]
+name = "かしこいペット"
+description = "シフォンが近くのお金やドロップ品を自動で拾います"
+details = "アルチェとシフォンが仲間にいるとき、シフォンが近くのお金や敵の落としたアイテムを自分で拾いに行きます。ボタン操作は不要で、誰がリーダーでも働きます。\n【範囲】リーダーから320ピクセル以内。シフォンに近いものから順に拾います。\n【ルールは元のまま】所持金の上限、持ち物の空き、入手メッセージは変わりません。持ちきれないアイテムはその場に残り、約2秒後にもう一度試します。所持金が上限ならお金は追いません。\n【しないこと】固定の宝箱は開けず、仕掛けや会話も起こさず、ドロップ率も変えません。イベント中とメニュー中は動きません。\n【制限】まっすぐ飛ぶため、足場や壁を通り抜けることがあります。深い穴や範囲外のものは拾えない場合があります。\n【設定】設定項目はなく、セーブに新しい情報も加えません。"
+
+[locale.zh-CN]
+name = "茜枫自动拾取"
+description = "茜枫会自动捡起附近的钱币和掉落物"
+details = "尔茄和茜枫都在队伍里时，茜枫会自己飞去捡附近的钱币和怪物掉落的物品，不用按键。由其他队员带队也可以。\n【范围】队长周围 320 像素以内，从离茜枫最近的开始，一件接一件。\n【规则不变】钱袋上限、背包空位和获得提示都按原版。背包装不下的物品会留在原地，约 2 秒后再试；钱袋满了就不再追钱币。\n【不会做的事】不开固定宝箱，不触发机关和对话，不改掉率。剧情和菜单中不会行动。\n【已知限制】茜枫直线飞行，可能穿过平台或墙面；掉进深坑或超出范围的东西可能捡不到。\n【设置】没有设置项，也不往存档里增加新内容。"
