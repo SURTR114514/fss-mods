@@ -10,7 +10,7 @@
     {
       "id": "MagicStoneLouise",
       "name": "Louise",
-      "description": "Adds Louise, a fourth playable character: an earth mage who also fights up close, with 15 skills, her own growth, equipment and spell books.",
+      "description": "Adds Louise, a fourth playable character: an earth mage who also fights up close, with 15 skills, 17 outfits, her own growth, equipment and spell books.",
       "keywords": [
         "louise",
         "character",
@@ -24,667 +24,702 @@
       ],
       "versions": [
         {
-          "version": "0.7.6-preview.1",
-          "released": "2026-12-30",
-          "notes": "Louise now fights on her own as an ally: she moves, guards and casts, in midair too, with a new Ally Ward setting. Adds victory dances, exhaustion and other missing motions, her own level-up portrait and a list of newly learned skills. Fixes guards that came too late and repeated casts. Battle voice needs your own recordings; none are included. Back up your save folder first.",
+          "version": "0.8.0-preview.2",
+          "released": "2026-12-31",
+          "notes": "Adds outfits: 11 uniform colours, 5 colours of her own, the Field Cape and 14 pairs of hair clips, sold in clothing shops while Louise is in the party. The game's socks and shoes now fit her too. Fixes the party status page with four members. Back up your save folder first, and do not go back to an older version with a save that has her outfits.",
           "min_loader": "0.2.4",
           "requires": {},
           "files": [
             {
               "kind": "download",
-              "dest": "mods/MagicStoneLouise/amber.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/amber.lua",
-              "sha256": "3855b7aa8d27c5b8b8c8816c4954d07ffd821bd56fb32f726aaccf49e09b0b3e",
-              "size": 10082
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/amber.sfx",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/amber.sfx",
-              "sha256": "3ce56595ac26fa5fef22f06d7d0c515052c7defe51bce14c43e088845d715c75",
-              "size": 449878
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/barrier.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/barrier.bin",
-              "sha256": "e78b9aeea07ebc51045772456aac488696dcc6bec69af61bc10f27eedaf31048",
-              "size": 5408280
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/barrier.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/barrier.lua",
-              "sha256": "80ec5369ca0bc07c421e9c48135c0cc589f2cebc77a174021deeea4f6442321c",
-              "size": 28728
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/barrier_art.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/barrier_art.lua",
-              "sha256": "655a2c1c534ed538bfda0553ba37f8df307f687e834387a3bc362b4d10ac46f9",
-              "size": 6365
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/barrier_audio.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/barrier_audio.lua",
-              "sha256": "d9b6a577955d6493bbaac05379ce9e0e8f7a3364d8abfd5b0705d9e4546b2bc8",
-              "size": 2698
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/barrier_icon.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/barrier_icon.lua",
-              "sha256": "3528c06b4950f8eb7b3c23b9169de3322142ed4e39c994d9bd96648bc06a2c68",
-              "size": 3251
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/bedrock.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/bedrock.lua",
-              "sha256": "3ee5e3a7149d7c00bc033ff829fb5c3fc63d7ced5271de81afb594f1a3eeec5a",
-              "size": 24339
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/chant.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/chant.lua",
-              "sha256": "a4d8ac0f1716d90d94cd63f917a445d35e28148518b99e59b2633269a2b8a14e",
-              "size": 14412
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/companion.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/companion.lua",
-              "sha256": "299b12f6160459d9ac6cb2912a28fb9ad8567fbf69bc98964127ec0c6d065eec",
-              "size": 19919
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/crag.sfx",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/crag.sfx",
-              "sha256": "49d272f40e594128af479b1bd1142adf7248688504437b246dd5cad83fd610af",
-              "size": 147746
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/dance_art.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/dance_art.lua",
-              "sha256": "dadb3b16bc37e4fef70f2f4d2187a26f841b5c6394d3aac89f3098e5191c3f14",
-              "size": 115559
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/dust.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/dust.bin",
-              "sha256": "1c59cb10876b0a59d445ab70ff766d9996bc6b145badb73f3a5b98516593d301",
-              "size": 4129332
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/dust.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/dust.lua",
-              "sha256": "03ac14aa10954a85057f1e9e786111f9d73b4ffa1ab484e91cbc8a7825808e13",
-              "size": 6084
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/equip.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/equip.lua",
-              "sha256": "94776760d5e97b9bf3157c36e3a9682cc689bdc2d2a3193fba603576d7a5da54",
-              "size": 4508
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/flush.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/flush.lua",
-              "sha256": "6324675a8a43c073a3c7fc6544ae14aaeb14fb589b6ab212710d16db3adfa237",
-              "size": 2000
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/gems.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/gems.bin",
-              "sha256": "71d42bb3015f51d82e0d4646cbd02f4e1de6f00a2e192264a41f4e01af845c15",
-              "size": 86521
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/gems.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/gems.lua",
-              "sha256": "b729c901567709a72d85c74fa7b4d6764fe220cd92d8902e6d85322ed16dcf7b",
-              "size": 14844
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/gems_art.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/gems_art.lua",
-              "sha256": "d2ac25df429254fe923f46b574f673e8a08ef39afb9939dc72d83538c1903e81",
-              "size": 6819
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/gems_audio.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/gems_audio.lua",
-              "sha256": "161d6d2f51f90d58cf90c49c2aaff47e2d614036249fadc576fa38d0c978e34e",
-              "size": 3159
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/gems_icon.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/gems_icon.lua",
-              "sha256": "80317de2718748f782b107baff350e1be0e622f9d7d71862684d031edf05e8b8",
-              "size": 2039
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/glass_art.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/glass_art.lua",
-              "sha256": "028b8e023de508ca4570f5bb56daa54bb29868e66058464f9d4a9c73647aeed8",
-              "size": 21542
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/glass_audio.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/glass_audio.lua",
-              "sha256": "2c39d2c98342218a530c9dbba34c908da6383dbe6e320402b94aa76363c1ae66",
-              "size": 2486
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/glass_icon.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/glass_icon.lua",
-              "sha256": "6c8070733dd7e6e077d386b25407351fc41aa65e79af15b31cd14250aaad354d",
-              "size": 1941
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/glassbridge.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/glassbridge.lua",
-              "sha256": "00073aab35842d190903f1feffc792b5afe590c2ef55b333e07373ae8d02e1cd",
-              "size": 18808
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/glow.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/glow.lua",
-              "sha256": "a69e1bc992c0a96c98ceb063f208f7d8f8b1b1212003d1c1847fbbbe6a341eb0",
-              "size": 4431
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/grit.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/grit.bin",
-              "sha256": "bbc0546775530bdf80b223fcbace75a719a83fc7f5fd9d20d9ecb4aa1c24a320",
-              "size": 4504
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/growth.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/growth.lua",
-              "sha256": "48f0bdd3c335ff4d31de523f348772be6b22cb870d14401631b5c0ca7c24e517",
-              "size": 7350
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/guard2.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/guard2.bin",
-              "sha256": "60a98e55a70de4e561c02defcfdf3dbd8a1f9d7ba478f57ef2dff3f5766fefa0",
-              "size": 17052
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/home.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/home.lua",
-              "sha256": "70f4cbae15c63a450d25ddc65a0ed29911da0a577f5729f3bfc684d30ba787af",
-              "size": 14057
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/init.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/init.lua",
-              "sha256": "2b90d7660555816062aea0df8fc9fcd6fd598707905f903e5cd46864766b46e5",
-              "size": 31977
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/japanese.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/japanese.lua",
-              "sha256": "3b876575253ea6c98606819cb0225ffa0b224285921b8cb9af880fd936bade60",
-              "size": 949
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/level2_icons.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/level2_icons.lua",
-              "sha256": "92c47f28d6e438684c64a39135595f8299649e61638239ef83dbddcf90040e09",
-              "size": 6922
-            },
-            {
-              "kind": "download",
-              "dest": "mods/MagicStoneLouise/levelup.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/levelup.bin",
-              "sha256": "3b6e74c00fb4456179b01ae7ef99c3bdfb1df2c325851e3b26af9238204b79c8",
-              "size": 44652
-            },
-            {
-              "kind": "download",
               "dest": "mods/MagicStoneLouise/LouiseBattle.dll",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/LouiseBattle.dll",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/LouiseBattle.dll",
               "sha256": "0235b905ae6ddfe76af9b70ddc77a1092d4f1989066ae8239d2521201f191a45",
               "size": 18432
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/LouiseCrag.dll",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/LouiseCrag.dll",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/LouiseCrag.dll",
               "sha256": "cc3fe4c2ced68e4415eac52bf41786df7b483bcd553368fab8e2eb1c8f38dd48",
               "size": 6144
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/LouiseGlass.dll",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/LouiseGlass.dll",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/LouiseGlass.dll",
               "sha256": "903941ea93fdceb05556bc89a59410f80c7f29c4ba94837b86d486eff9d43bd7",
               "size": 11776
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/LouiseLight.dll",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/LouiseLight.dll",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/LouiseLight.dll",
               "sha256": "8faa649f2a39a8f6e49fc7ad60fdd56768352668f13be12231d8f8189a7a892f",
               "size": 6144
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/LouisePeak.dll",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/LouisePeak.dll",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/LouisePeak.dll",
               "sha256": "cc3fe4c2ced68e4415eac52bf41786df7b483bcd553368fab8e2eb1c8f38dd48",
               "size": 6144
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/LouisePeak2.dll",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/LouisePeak2.dll",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/LouisePeak2.dll",
               "sha256": "cc3fe4c2ced68e4415eac52bf41786df7b483bcd553368fab8e2eb1c8f38dd48",
               "size": 6144
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/LouiseSky.dll",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/LouiseSky.dll",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/LouiseSky.dll",
               "sha256": "9e024b9f80fc5e9ba3a0e09fcb9299576371badc19d815d01b7319ce15c6dce3",
               "size": 12800
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/LouiseStone.dll",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/LouiseStone.dll",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/LouiseStone.dll",
               "sha256": "1288ff7f17ef8e52da8899f43307f30e8a646818183448276c6d3da81efe7db3",
               "size": 6144
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/MinHook-LICENSE.txt",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/MinHook-LICENSE.txt",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/MinHook-LICENSE.txt",
               "sha256": "4f21f857550d7be854da6ea5f2da4e6775ca4e3fbb535e4f3d961c47d0bf3335",
               "size": 4446
             },
             {
               "kind": "download",
+              "dest": "mods/MagicStoneLouise/amber.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/amber.lua",
+              "sha256": "3855b7aa8d27c5b8b8c8816c4954d07ffd821bd56fb32f726aaccf49e09b0b3e",
+              "size": 10082
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/amber.sfx",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/amber.sfx",
+              "sha256": "3ce56595ac26fa5fef22f06d7d0c515052c7defe51bce14c43e088845d715c75",
+              "size": 449878
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/barrier.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/barrier.bin",
+              "sha256": "e78b9aeea07ebc51045772456aac488696dcc6bec69af61bc10f27eedaf31048",
+              "size": 5408280
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/barrier.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/barrier.lua",
+              "sha256": "80ec5369ca0bc07c421e9c48135c0cc589f2cebc77a174021deeea4f6442321c",
+              "size": 28728
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/barrier_art.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/barrier_art.lua",
+              "sha256": "655a2c1c534ed538bfda0553ba37f8df307f687e834387a3bc362b4d10ac46f9",
+              "size": 6365
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/barrier_audio.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/barrier_audio.lua",
+              "sha256": "d9b6a577955d6493bbaac05379ce9e0e8f7a3364d8abfd5b0705d9e4546b2bc8",
+              "size": 2698
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/barrier_icon.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/barrier_icon.lua",
+              "sha256": "3528c06b4950f8eb7b3c23b9169de3322142ed4e39c994d9bd96648bc06a2c68",
+              "size": 3251
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/bedrock.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/bedrock.lua",
+              "sha256": "3ee5e3a7149d7c00bc033ff829fb5c3fc63d7ced5271de81afb594f1a3eeec5a",
+              "size": 24339
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/cape.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/cape.bin",
+              "sha256": "71f82c70613e8ebf33b0a920d5d176fdef59dbb36186dd63de24658d04f4fd84",
+              "size": 165296
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/cape.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/cape.lua",
+              "sha256": "609ed88a72fae07f5014cdc70d1357975d764e87725a8fd4d61f6f21dd751e4a",
+              "size": 4522
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/chant.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/chant.lua",
+              "sha256": "a4d8ac0f1716d90d94cd63f917a445d35e28148518b99e59b2633269a2b8a14e",
+              "size": 14412
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/companion.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/companion.lua",
+              "sha256": "299b12f6160459d9ac6cb2912a28fb9ad8567fbf69bc98964127ec0c6d065eec",
+              "size": 19919
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/costume.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/costume.lua",
+              "sha256": "64ac86e061936ad82e51098b7377223373ea646a577d311b7cc800582b5829e2",
+              "size": 20412
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/costume_data.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/costume_data.lua",
+              "sha256": "2531b76974b4a46725a4a344ffe75ce05c5d915c73d392191e4e282b6099ef48",
+              "size": 9413
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/crag.sfx",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/crag.sfx",
+              "sha256": "49d272f40e594128af479b1bd1142adf7248688504437b246dd5cad83fd610af",
+              "size": 147746
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/dance_art.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/dance_art.lua",
+              "sha256": "dadb3b16bc37e4fef70f2f4d2187a26f841b5c6394d3aac89f3098e5191c3f14",
+              "size": 115559
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/dust.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/dust.bin",
+              "sha256": "1c59cb10876b0a59d445ab70ff766d9996bc6b145badb73f3a5b98516593d301",
+              "size": 4129332
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/dust.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/dust.lua",
+              "sha256": "03ac14aa10954a85057f1e9e786111f9d73b4ffa1ab484e91cbc8a7825808e13",
+              "size": 6084
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/equip.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/equip.lua",
+              "sha256": "cd1d17aeb4c5ccef4cc75c680660a40fba618d54fbc4d36af1dad17dcdc0a429",
+              "size": 4844
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/flush.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/flush.lua",
+              "sha256": "6324675a8a43c073a3c7fc6544ae14aaeb14fb589b6ab212710d16db3adfa237",
+              "size": 2000
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/gems.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/gems.bin",
+              "sha256": "71d42bb3015f51d82e0d4646cbd02f4e1de6f00a2e192264a41f4e01af845c15",
+              "size": 86521
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/gems.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/gems.lua",
+              "sha256": "b729c901567709a72d85c74fa7b4d6764fe220cd92d8902e6d85322ed16dcf7b",
+              "size": 14844
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/gems_art.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/gems_art.lua",
+              "sha256": "d2ac25df429254fe923f46b574f673e8a08ef39afb9939dc72d83538c1903e81",
+              "size": 6819
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/gems_audio.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/gems_audio.lua",
+              "sha256": "161d6d2f51f90d58cf90c49c2aaff47e2d614036249fadc576fa38d0c978e34e",
+              "size": 3159
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/gems_icon.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/gems_icon.lua",
+              "sha256": "80317de2718748f782b107baff350e1be0e622f9d7d71862684d031edf05e8b8",
+              "size": 2039
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/glass_art.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/glass_art.lua",
+              "sha256": "028b8e023de508ca4570f5bb56daa54bb29868e66058464f9d4a9c73647aeed8",
+              "size": 21542
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/glass_audio.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/glass_audio.lua",
+              "sha256": "2c39d2c98342218a530c9dbba34c908da6383dbe6e320402b94aa76363c1ae66",
+              "size": 2486
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/glass_icon.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/glass_icon.lua",
+              "sha256": "6c8070733dd7e6e077d386b25407351fc41aa65e79af15b31cd14250aaad354d",
+              "size": 1941
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/glassbridge.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/glassbridge.lua",
+              "sha256": "00073aab35842d190903f1feffc792b5afe590c2ef55b333e07373ae8d02e1cd",
+              "size": 18808
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/glow.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/glow.lua",
+              "sha256": "a69e1bc992c0a96c98ceb063f208f7d8f8b1b1212003d1c1847fbbbe6a341eb0",
+              "size": 4431
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/grit.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/grit.bin",
+              "sha256": "bbc0546775530bdf80b223fcbace75a719a83fc7f5fd9d20d9ecb4aa1c24a320",
+              "size": 4504
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/growth.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/growth.lua",
+              "sha256": "48f0bdd3c335ff4d31de523f348772be6b22cb870d14401631b5c0ca7c24e517",
+              "size": 7350
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/guard2.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/guard2.bin",
+              "sha256": "60a98e55a70de4e561c02defcfdf3dbd8a1f9d7ba478f57ef2dff3f5766fefa0",
+              "size": 17052
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/home.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/home.lua",
+              "sha256": "70f4cbae15c63a450d25ddc65a0ed29911da0a577f5729f3bfc684d30ba787af",
+              "size": 14057
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/init.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/init.lua",
+              "sha256": "f125b6d847d69595d9075c77e204292f137cb50ecb35d08ae0699790607a0448",
+              "size": 33255
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/japanese.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/japanese.lua",
+              "sha256": "3b876575253ea6c98606819cb0225ffa0b224285921b8cb9af880fd936bade60",
+              "size": 949
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/level2_icons.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/level2_icons.lua",
+              "sha256": "92c47f28d6e438684c64a39135595f8299649e61638239ef83dbddcf90040e09",
+              "size": 6922
+            },
+            {
+              "kind": "download",
+              "dest": "mods/MagicStoneLouise/levelup.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/levelup.bin",
+              "sha256": "3b6e74c00fb4456179b01ae7ef99c3bdfb1df2c325851e3b26af9238204b79c8",
+              "size": 44652
+            },
+            {
+              "kind": "download",
               "dest": "mods/MagicStoneLouise/mod.toml",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/mod.toml",
-              "sha256": "5acb2e5e586c49c2f002b4d1436cf86d9bf14434d72f5660854ed6f112620811",
-              "size": 7027
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/mod.toml",
+              "sha256": "92792d5adf5f58aec6fc45906143513d1bb6b76ce42973f4631c68849cb0340a",
+              "size": 7082
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/motion.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/motion.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/motion.lua",
               "sha256": "7a6e754ac9131e8b3bc023e2dbe8af7f6936971ea686f5f9e0217d08a1e6b6c6",
               "size": 99141
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/name.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/name.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/name.lua",
               "sha256": "b6194e7d9b36b4de402e22d5ab519bc6c6b5ce8ea3915c3fabecde5202af35e7",
               "size": 3821
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/orb_art.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/orb_art.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/orb_art.lua",
               "sha256": "48f71ec4d6d4da76fbb4b53bdd40ab662d05215ff00090bd067e7a26464c97dd",
               "size": 56978
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/peaks.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/peaks.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/peaks.bin",
               "sha256": "27969aa8a98acbf5255222820c6652c77fb80d61616d924a9e4ca8b0d3c933c6",
               "size": 766816
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/peaks.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/peaks.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/peaks.lua",
               "sha256": "cb67e95357bb8a927ca84937a9a9da61449be91a002da90eeca7dd8ed56f4807",
               "size": 12821
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/peaks2.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/peaks2.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/peaks2.bin",
               "sha256": "217436b584a3a7de886f8e6b04cd83fda0eac36fa90ff38889583ea2bbd371ea",
               "size": 1650422
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/peaks_art.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/peaks_art.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/peaks_art.lua",
               "sha256": "f9ae0e38c482fa5311c4741a66cc1e181d69a22ab1e1580cb13d13070ec290f1",
               "size": 3820
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/peaks_audio.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/peaks_audio.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/peaks_audio.lua",
               "sha256": "717d577d87612a1562c5706f54f08d9c5f305ee432bfca47290b0d22895495cb",
               "size": 3820
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/peaks_icon.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/peaks_icon.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/peaks_icon.lua",
               "sha256": "774f4e223f30cb1ab5dd1dfc51f3f9e38a0afc7f120285eabfa4abb30807d359",
               "size": 1861
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/quake.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/quake.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/quake.bin",
               "sha256": "99b2a169ee070cdc1dec5b167a9c56c2917a40ce1985f6d7f11f0fa7be9bd9d3",
               "size": 1108922
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/quake.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/quake.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/quake.lua",
               "sha256": "a9d991192765ab2a53135a4d3a8c8c0d24fe35e028bb3dac62883a6ef596d941",
               "size": 10959
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/quake_art.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/quake_art.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/quake_art.lua",
               "sha256": "0e2e5e860bf6096fa2d66f44f8468ea352c8c147b868398a807897828e6d8acb",
               "size": 3239
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/quake_audio.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/quake_audio.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/quake_audio.lua",
               "sha256": "ea31925e0e6ac4153f2c66534627684939623cbd9814b1c92ec4aa5d7359b744",
               "size": 3578
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/quake_icon.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/quake_icon.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/quake_icon.lua",
               "sha256": "c9ddd645efa36386ed228f8bac4999c10e5ad2a639ae899448ae6c9a4d9e4c52",
               "size": 1837
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/refraction.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/refraction.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/refraction.lua",
               "sha256": "1b9cf1e4dfcd8dfcca2516824563e1e7420ccfaadf104e23290c24121f52102f",
               "size": 11441
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/refraction_art.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/refraction_art.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/refraction_art.lua",
               "sha256": "7880f81eee4b4c91c2844dd178f80df1b152a746dcc727671e920f56ffee57f9",
               "size": 8822
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/refraction_audio.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/refraction_audio.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/refraction_audio.lua",
               "sha256": "78be16c9588ed1829bd7773ed2d66d171feeb13841e8451ede940ab0e5168738",
               "size": 2683
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/refraction_icon.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/refraction_icon.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/refraction_icon.lua",
               "sha256": "dff39cf19e2236e81cdb993a0d148edcdf98924b520fe210a474e1cba32b2969",
               "size": 3314
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/ribbon.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/ribbon.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/ribbon.lua",
               "sha256": "e4395b153a856d6039c67f68116561a06ec2451ed51394b0ea8146cfc5b88d9b",
               "size": 5291
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/rock.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/rock.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/rock.lua",
               "sha256": "6450f2d484a9ac199a8866ac8cb639a9d1a2279bb1923332e24e865a970c5283",
               "size": 10438
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/rock_icon.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/rock_icon.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/rock_icon.lua",
               "sha256": "e7a3815382fd0ad809ebe7e289ac6aa2f4a8299386e16f27c5628a9428d65113",
               "size": 1937
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/rockfall.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/rockfall.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/rockfall.bin",
               "sha256": "81230be090ac1decf7e922e57b41c5477e19df886817860667b50ca6c4908f8e",
               "size": 889474
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/rockfall.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/rockfall.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/rockfall.lua",
               "sha256": "2ec8105a1fc366cdecda3f72a761a842e74a98c32b98eebf9dc70e55b6f89e3d",
               "size": 11527
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/rockfall_art.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/rockfall_art.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/rockfall_art.lua",
               "sha256": "02748689925d5f9599846a13bc732f9d007b576962016ee202e9d3f07f41378f",
               "size": 4209
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/sandstorm.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/sandstorm.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/sandstorm.bin",
               "sha256": "357b332003aaabb74f5852c82aad90c86af97638e7a92cb1ed265d8fbd289f90",
               "size": 998643
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/sandstorm.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/sandstorm.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/sandstorm.lua",
               "sha256": "5ecc2797b64ecc198b49ed47ba8c099f659216da08a8e4055af5f7e34dd0c36b",
               "size": 19086
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/sandstorm2.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/sandstorm2.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/sandstorm2.bin",
               "sha256": "86de24123a76daceefbc5864be263ee96b75badf3ce03bfcffb89f0a9de4c9bc",
               "size": 2070811
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/sandstorm_art.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/sandstorm_art.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/sandstorm_art.lua",
               "sha256": "43f34ff0aae06a9849676a40ce1290ccef562d0015d868e20c690542d579e45b",
               "size": 2959
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/sandstorm_audio.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/sandstorm_audio.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/sandstorm_audio.lua",
               "sha256": "e92ca6719dd0aefb04767380c71fcfa3b085c222e2e6da180563dfaee1aac5c2",
               "size": 3150
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/sandstorm_icon.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/sandstorm_icon.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/sandstorm_icon.lua",
               "sha256": "793f20f02b0e638dc36a81f09b84918dbedd5c50bfb037e106dcdc72499c41ae",
               "size": 1791
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/settings.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/settings.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/settings.lua",
               "sha256": "d825e13b81278cf4b02ce7e5fa0264afdb47fcdaffc07f4aa572c15d343de3d3",
               "size": 5023
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/sigil.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/sigil.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/sigil.bin",
               "sha256": "696553bdcc48c77cd0cefbcdfd061d53c373baf2eb4e40e8ba7fe3cbc4d8d98f",
               "size": 34595868
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/skills.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/skills.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/skills.lua",
               "sha256": "7299730bea142aec6c5f3c70fabc5a4f98f0f7fd9d7ea5c2aec7d74739cef50b",
               "size": 25601
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/spellbooks.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/spellbooks.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/spellbooks.lua",
               "sha256": "06e793b2575ad1e79db8fcdec434f76a1b1480f361521958f05a19a8686c6b3b",
               "size": 11949
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/symbols.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/symbols.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/symbols.lua",
               "sha256": "6c53312bb59b17e844f494bf31d68cf54c47bb5e370976b00281098eb7c7c431",
               "size": 3545
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/uchoten.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/uchoten.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/uchoten.bin",
               "sha256": "a57340eb98b675676d11e1e7c1962fad504f003e0a78f90cf62a558c26b3a52f",
               "size": 584858
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/uchoten.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/uchoten.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/uchoten.lua",
               "sha256": "b33ee23699a6dc2127e57ec619905f0442214b92d6613af90c628481006d3ecd",
               "size": 18426
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/uchoten.sfx",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/uchoten.sfx",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/uchoten.sfx",
               "sha256": "486b2a640c8d0c04cda37d873874b27799db62c6d30306c2a60afa772a17fb59",
               "size": 381532
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/uchoten_art.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/uchoten_art.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/uchoten_art.lua",
               "sha256": "87b6c60222a579be596d55ba3b63eb0ec5b1e2ad3df98c61041e189383c4bec7",
               "size": 7134
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/uchoten_audio.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/uchoten_audio.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/uchoten_audio.lua",
               "sha256": "efadf9952796c065bd21b592d41c348dc2aa4a740d96faac7c6dd3aaffd0822a",
               "size": 4224
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/uchoten_frames.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/uchoten_frames.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/uchoten_frames.lua",
               "sha256": "0263de160d14b0510c95f2fcad4c0fc2995715d867a5bb414638eba6ebc2b323",
               "size": 9632
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/uchoten_icon.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/uchoten_icon.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/uchoten_icon.lua",
               "sha256": "35fe86885e54309db0b685fdaa7828cd0baf4755f92678ef904c7179c3025641",
               "size": 1870
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/voice.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/voice.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/voice.lua",
               "sha256": "99bef65a5beb26fb8b3152e05bbf0a410de9c5cd49617229fb3d9888f88b7dd4",
               "size": 8668
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/ward.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/ward.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/ward.bin",
               "sha256": "244b3b67dc4001aab041909fa2ad7aa6490e474dce71cd76624ef39f612e8204",
               "size": 29976954
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/ward.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/ward.lua",
-              "sha256": "96caffb307c84c03171f9e595b78b252ea496064258689289fda17511786a206",
-              "size": 10062
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/ward.lua",
+              "sha256": "2969aa1b3ba0029c48087344b3b05c3af304f3f22086d08b9f4c66962d3231d4",
+              "size": 10097
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/ward.sfx",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/ward.sfx",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/ward.sfx",
               "sha256": "d0d274d75350f9f010c2be0d938fcff7f8b1d0ede218cf80d7d45c230d813374",
               "size": 1203016
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/ward2.bin",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/ward2.bin",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/ward2.bin",
               "sha256": "a590c636e300544579e7a7315106c0a850fcb352aebd8fa3616ec10da277e745",
               "size": 1077448
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/ward_audio.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/ward_audio.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/ward_audio.lua",
               "sha256": "94ad754f93fffc14eada3ccaa2a04bda639c4729be738e89ec2ceddab52ea765",
               "size": 1616
             },
             {
               "kind": "download",
               "dest": "mods/MagicStoneLouise/ward_icons.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/ward_icons.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/ward_icons.lua",
               "sha256": "efe3558883c5ad2a7cf8929b2c88ab7bbc876f794b3a1183a9bc223a808f4b18",
               "size": 3853
             },
             {
               "kind": "download",
+              "dest": "mods/MagicStoneLouise/ward_parts.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/ward_parts.lua",
+              "sha256": "55fac0d7bb675bbe5cd5d2e18aca920e210c4648d265e9120bb32d955d959a91",
+              "size": 682
+            },
+            {
+              "kind": "download",
               "dest": "mods/MagicStoneLouise/weathering.lua",
-              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/e15b921639bb28f8052342a9d9fb06c5086be4c9/mods/MagicStoneLouise/weathering.lua",
+              "url": "https://raw.githubusercontent.com/SURTR114514/fss-mods/71891731e22b5298b23e6f7dcb04d153cf06382d/mods/MagicStoneLouise/weathering.lua",
               "sha256": "e7512ac74ada3fd94cbc76768b4eb4603177da545ef75ca886e05f234f2d3fc5",
               "size": 11570
             }
