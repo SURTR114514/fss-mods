@@ -1,4 +1,4 @@
--- MagicStoneLouise 0.7.6-preview.1, Steam SE 2.0002j/e
+-- MagicStoneLouise 0.8.0-preview.2, Steam SE 2.0002j/e
 local s,m=mod.game.sprites,mod.mem
 if not (s and s.new_bank and s.reload and (m.read_u32(m.base()+m.read_u32(m.base()+0x3c)+8)==0x6b21e77b or m.read_u32(m.base()+m.read_u32(m.base()+0x3c)+8)==0x6b21e796)) then
     mod.log('unsupported executable or loader')
@@ -46,6 +46,10 @@ local function portraits()
 end
 local icon=portraits()
 local sheet,sliding,wardCells,breath,koCells,moves=assert(loadfile(mod.dir..'motion.lua'))()(s,ids,assert(loadfile(mod.dir..'dance_art.lua'))())
+local LOUISE=100050220
+local costume=assert(loadfile(mod.dir..'costume.lua'))()(mod,LOUISE)
+mod.costume=costume
+sheet,sliding=costume.recut(sheet),costume.recut(sliding)
 local bank=assert(s.new_bank{like=ids.hero,image=sheet,mirror=152})
 -- The melee class provides the movement and collision routines. A second
 -- sheet shows a planted foot while the engine is braking against reversed input.
@@ -59,7 +63,6 @@ if va.zh then
     if f then normal=f:read('*a') f:close() end
 end
 local label=assert(loadfile(mod.dir..'name.lua'))()(normal,va)
-local LOUISE=100050220
 local held=false
 local frameNo,inputAt,inputActor=0,-10,0
 
@@ -83,6 +86,25 @@ assert(mod.hook.entry(mod.va.menu_run,function(ctx)
     local grid=m.read_u32(ctx.esp+4)
     if not grid or grid==0 or m.read_u32(grid+12)~=40 then return end
     if m.read_u32(grid+16)==320 and learnedPanel then learnedPanel(grid) return end
+    -- 155: Status only. Four active party entries and the history command.
+    -- Change the native grid pitch so text, navigation and quill move together.
+    if m.read_u32(grid+16)==56 and m.read_u32(grid+0x1ac)==28 then
+        local h,r=m.read_u32(grid+0x174),m.read_u32(grid+0x17c)
+        if h and r and h~=0 and r~=0 and m.read_u32(h+8)==1 and m.read_u32(h+16)==5 and
+           m.read_u32(r+64)==2 and m.read_u32(r+68)==0 then
+            local count,found=0,false
+            for k=0,3 do
+                if m.read_u32(r+16*k)==1 then count=count+1 end
+                if m.read_u32(r+16*k+4)==LOUISE then found=true end
+            end
+            if count==4 and found then
+                m.write_u32(grid+16,55)
+                m.write_u32(grid+0x1ac,22)
+                mod.log('155 status five rows, pitch 22')
+                return
+            end
+        end
+    end
     local offset=ctx.ret-mod.va.mm_5994e0
     if offset<0 or offset>=1322 then return end
     if m.read_u32(grid+16)~=56 then return end
@@ -199,10 +221,12 @@ local rock=assert(loadfile(mod.dir..'rock.lua'))()(mod)
 local skills=assert(loadfile(mod.dir..'skills.lua'))()(mod,LOUISE)
 local growth=assert(loadfile(mod.dir..'growth.lua'))()(mod,LOUISE)
 local settings=assert(loadfile(mod.dir..'settings.lua'))()(mod,va.zh)
-local equip=assert(loadfile(mod.dir..'equip.lua'))()(mod,LOUISE)
+local equip=assert(loadfile(mod.dir..'equip.lua'))()(mod,LOUISE,costume)
 local chant=assert(loadfile(mod.dir..'chant.lua'))()(mod,sheet,skills,wardCells,breath)
 local bedrock=skills.spell('bedrock').buff
 local glass=skills.spell('glass').glass
+costume.start{bank,brake,bedrock.art.bank}
+assert(loadfile(mod.dir..'cape.lua'))()(mod,costume,{{bank=bank,image=sheet},{bank=brake,image=sliding},{bank=bedrock.art.bank,image=bedrock.art.sheet}})
 local barrier=skills.spell('barrier').barrier
 local uchoten=skills.spell('uchoten').uchoten
 local sandstorm=skills.spell('sandstorm').sandstorm
@@ -606,8 +630,8 @@ learnedPanel=function(grid)
     if slot and d(slot+8)==1 then skills.learnedPanel(grid,slot,name) end
 end
 -- Optional integration for LUO_console, without inspecting options internals.
-package.loaded.MagicStoneLouiseAPI={all=settings.all,set=settings.set,ward=settings.ward}
-mod.log('0.7.6-preview.1 Louise party',LOUISE,bank)
+package.loaded.MagicStoneLouiseAPI={all=settings.all,set=settings.set,ward=settings.ward,costume=costume}
+mod.log('0.8.0-preview.2 Louise party',LOUISE,bank)
 mod.on_frame(function()
     frameNo=frameNo+1
     settings.frame()
@@ -615,6 +639,7 @@ mod.on_frame(function()
     local w=mod.game.roster.world()
     if not w or w.room==0 then voice.clear() companion.clear() ready=0 home.away() skills.forget() rock.clear() chant.clear() skills.clear() bedrock.clear() glass.clear() barrier.clear() uchoten.clear() sandstorm.clear() sandstorm2.clear() quake.clear() peaks.clear() peaks2.clear() gems.clear() refraction.away() useNames(false) return end
     local room=w.room
+    costume.frame(room)
     local leader=d(room+0x200c)
     if leader==0 then voice.clear() ready=0 rock.clear() chant.clear() skills.clear() bedrock.clear() glass.clear() barrier.clear() uchoten.clear() sandstorm.clear() sandstorm2.clear() quake.clear() peaks.clear() peaks2.clear() gems.clear() refraction.away() useNames(false) return end
     local a=d(leader+0xa14)

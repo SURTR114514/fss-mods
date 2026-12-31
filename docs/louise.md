@@ -186,9 +186,26 @@ A scarlet sky, 30 seconds of falling swords and one great sword to finish.
 
 ## Equipment
 
-She can use Stella's daggers and the armour and accessories Sana and Stella share. No recoloured outfits, hair ornaments or Stella's relic.
+She can use Stella's daggers and the armour and accessories Sana and Stella share, but not Stella's relic.
 
 <img src="images/MagicStoneLouise/status.png" width="854" alt="Equipment">
+
+## Outfits
+
+She has 17 outfits and 14 pairs of hair clips of her own. They change only her looks.
+
+| Outfit | Price |
+|---|---|
+| The 11 colours of the game's school uniforms | 48 CP each |
+| Amber, Glass, Crystal, Sand, Obsidian | 90 CP each |
+| Field Cape: a short cape and a longer skirt | 160 CP |
+| Hair clips | 14 or 26 CP |
+
+With her in the party, shops that sell uniforms, ribbons, socks or shoes also sell hers. A uniform colour appears only in shops that sell that colour. Change her clothes from the bag like the others; the game's own socks and shoes fit her too. Portraits keep her usual clothes.
+
+Her clothes are kept in your save. Do not go back to an older version of this mod with a save that has them.
+
+<img src="images/MagicStoneLouise/outfits.png" width="854" alt="Outfits">
 
 ## Settings
 

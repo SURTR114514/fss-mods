@@ -14,7 +14,7 @@ Unofficial fan mods for **Fortune Summoners Special Edition** on Steam (English 
 
 | Mod | What it does |
 |---|---|
-| Louise (`MagicStoneLouise`) | A fourth playable character: a rock mage with 15 skills, who also fights on her own as an ally. [Pictures and details](docs/louise.md) |
+| Louise (`MagicStoneLouise`) | A fourth playable character: a rock mage with 15 skills and 17 outfits, who also fights on her own as an ally. [Pictures and details](docs/louise.md) |
 | HD Text and Pictures (`MagicStoneHD`) | Sharp text, font choice, portraits, F2 medicine tag |
 | Item Icons (`LUO_FinePixel`) | Redrawn icons for 294 of the 306 bag items |
 | Boss Health Bars (`LUO_bossbar`) | A bar of its own for each of 12 main-story bosses |

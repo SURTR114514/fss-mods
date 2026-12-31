@@ -1,14 +1,15 @@
 -- What Louise may wear. The game decides by member id and knows only its own four, so
 -- she fits nothing. She borrows Stella's daggers and everything the two mages can wear:
--- weapon, body, hands or cape, accessory. Uniforms and ribbons (places 5 to 8) stay out,
--- their colour tables belong to the others' sheets. So does Stella's own relic.
-return function(mod,louise)
+-- weapon, body, hands or cape, accessory. Clothes and hair clips (places 5 and 6) are her own, costume.lua; the others'
+-- uniforms and ribbons stay out. Socks and boots are shared by all. Stella's own relic stays out too.
+return function(mod,louise,costume)
     local m=mod.mem
     local d,u,b=m.read_u32,m.read_u16,m.read_u8
     local E={}
     local WHO={[1]=true,[3]=true,[6]=true}   -- item +0x7c: all three, both mages, Stella
     function E.fits(item)
         local place,who=d(item+0x78),d(item+0x7c)
+        if place>=5 then return place<=6 and who==costume.who or (place==7 or place==8) and who==9 end
         -- 火怜遗物 is the only body piece of Stella's own. Found ones carry other ids (910xxx), so go by kind.
         return place>=1 and place<=4 and WHO[who]==true and not (place==2 and who==6)
     end
@@ -64,10 +65,14 @@ return function(mod,louise)
     assert(d(mod.va.item_fits)==0x0a10898b and d(mod.va.menu_item_fits)==0x560c498b,'unexpected fitting check')
     -- Bag and shop.
     assert(typed(mod.va.item_fits,'int __thiscall(uint32_t,uint32_t)',{pre=function(c)
-        if d(c.args[1]+0xa10)==louise then c.blocked,c.ret=true,E.fits(c.args[2]) and 1 or 0 end
+        if d(c.args[1]+0xa10)==louise then c.blocked,c.ret=true,E.fits(c.args[2]) and 1 or 0
+        elseif d(c.args[2]+0x7c)==costume.who then c.blocked,c.ret=true,0 end
     end}))
     assert(typed(mod.va.menu_item_fits,'int __thiscall(uint32_t,uint32_t,uint32_t)',{pre=function(c)
-        if c.args[2]~=louise then return end
+        if c.args[2]~=louise then
+            if d(c.args[3]+0x7c)==costume.who then c.blocked,c.ret=true,0 end
+            return
+        end
         c.blocked,c.ret=true,here(find(d(c.args[1]+0xc))) and E.fits(c.args[3]) and 1 or 0
     end}))
     -- Both ways back into the party carry their own copy of the check, and empty the list.

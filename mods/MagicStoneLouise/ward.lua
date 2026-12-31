@@ -86,6 +86,7 @@ return function(mod)
             for x=0,79 do row[79-x]=src[x] end
         end
     end
+    mod.costume.ward(atlas,count)
     local bank=assert(s.new_bank{like=mod.va.bank.hero,image=atlas,mirror=count})
     local tracks={}
     -- Offsets are byte counts, the file is packed for little-endian x86.
